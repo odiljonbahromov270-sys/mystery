@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYSTERA — Sirlar ortidagi haqiqat.</title>
+    
+    <!-- Hashamatli va sirli shriftlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mystic: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#07060b',
+                        royal: '#150d26',
+                        mysticPurple: '#7c3aed',
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#fde68a',
+                            dark: '#996515'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide ikonkalari -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-obsidian: #07060b;
+            --gold-main: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.35);
+            --purple-glow: rgba(124, 58, 237, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: #07060b;
+            color: #f3efe6;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 0%, #1a0f30 0%, #07060b 65%);
+            min-height: 100vh;
+        }
+
+        /* Shrift o'lchami sozlamasi uchun */
+        body.font-large { font-size: 1.1rem; }
+        body.font-small { font-size: 0.92rem; }
+
+        /* Hashamatli Glassmorphism va Oltin hoshiya */
+        .mystic-panel {
+            background: rgba(16, 12, 28, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(124, 58, 237, 0.08);
+        }
+
+        .mystic-card {
+            background: linear-gradient(145deg, rgba(22, 16, 38, 0.85), rgba(10, 8, 18, 0.92));
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .mystic-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 12px 30px -5px rgba(212, 175, 55, 0.2), 0 0 20px rgba(124, 58, 237, 0.25);
+        }
+
+        /* Oltin gradient matn */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fde68a 0%, #d4af37 50%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #b45309 100%);
+            color: #07060b;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.12);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 26px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+            color: #ffffff;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .btn-purple:hover {
+            filter: brightness(1.15);
+            transform: translateY(-2px);
+        }
+
+        /* Orqa fon zarralari kanvasi */
+        #mystic-particles {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Aylanuvchi sirli astrolabiya animatsiyasi */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes reverseSpin {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .animate-astrolabe { animation: slowSpin 45s linear infinite; }
+        .animate-astrolabe-rev { animation: reverseSpin 30s linear infinite; }
+
+        /* Maxsus skrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #07060b; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #d4af37, #7c3aed); border-radius: 99px; }
+
+        /* Xarita nuqtalari pulsatsiyasi */
+        .map-node-pulse {
+            animation: nodePulse 2.5s infinite;
+        }
+        @keyframes nodePulse {
+            0%, 100% { filter: drop-shadow(0 0 4px #d4af37); }
+            50% { filter: drop-shadow(0 0 14px #fde68a); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+    <!-- Orqa fon zarralari -->
+    <canvas id="mystic-particles"></canvas>
+
+    <!-- Bildirishnomalar konteyneri -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- YUQORI NAVIGATSIYA PANELI -->
+    <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
+        <div class="max-w-7xl mx-auto mystic-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Logotip -->
+            <button onclick="switchSection('home')" class="flex items-center gap-2.5 text-left group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-yellow-600 to-purple-900 p-0.5 shadow-lg">
+                    <div class="w-full h-full bg-[#07060b] rounded-[10px] flex items-center justify-center">
+                        <svg class="w-6 h-6 text-amber-400 group-hover:rotate-45 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+                            <circle cx="12" cy="11" r="2.5"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-mystic font-black text-lg sm:text-xl tracking-widest text-gold-gradient leading-none">MYSTERA</div>
+                    <div class="text-[10px] text-purple-300/80 tracking-wider hidden sm:block">Sirlar ortidagi haqiqat.</div>
+                </div>
+            </button>
+
+            <!-- Asosiy 10 bo'lim menyusi (Desktop) -->
+            <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+                <button onclick="switchSection('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-xl text-amber-300 bg-amber-500/15 border border-amber-500/30">Bosh sahifa</button>
+                <button onclick="switchSection('map')" data-nav="map" class="nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5">Sirli xarita</button>
+                <button onclick="switchSection('puzzles')" data-nav="puzzles" class="nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5">Jumboqlar</button>
+                <button onclick="switchSection('adventures')" data-nav="adventures" class="nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5">Sarguzashtlar</button>
+                <button onclick="switchSection('rooms')" data-nav="rooms" class="nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5">Yashirin xonalar</button>
+                <button onclick="switchSection('treasures')" data-nav="treasures" class="nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5">Xazinalar</button>
+                <button onclick="switchSection('leaderboard')" data-nav="leaderboard" class="nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5">Reyting</button>
+                <button onclick="switchSection('profile')" data-nav="profile" class="nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5">Shaxsiy kabinet</button>
+                <button onclick="switchSection('settings')" data-nav="settings" class="nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5">Sozlamalar</button>
+                <button onclick="switchSection('contact')" data-nav="contact" class="nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5">Bog‘lanish</button>
+            </nav>
+
+            <!-- O'ng taraf: Qidiruv, Oltin, Tajriba va Mobil menyu -->
+            <div class="flex items-center gap-2">
+                <button onclick="openGlobalSearch()" title="Umumiy qidiruv" class="p-2 rounded-xl bg-white/5 hover:bg-amber-500/20 text-amber-300 border border-amber-500/20">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </button>
+
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/50 border border-amber-500/30 text-xs">
+                    <span class="text-amber-400 font-bold flex items-center gap-1" title="Oltin tangalar">
+                        <i data-lucide="coins" class="w-3.5 h-3.5"></i> <span id="top-gold">100</span>
+                    </span>
+                    <span class="text-stone-600">|</span>
+                    <span class="text-purple-300 font-bold flex items-center gap-1" title="Tajriba ballari">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span id="top-xp">0</span> XP
+                    </span>
+                </div>
+
+                <button onclick="switchSection('profile')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-purple-900/40 border border-purple-500/40 hover:border-amber-400 transition-colors">
+                    <span id="top-avatar" class="w-6 h-6 flex items-center justify-center text-amber-300"></span>
+                    <span id="top-username" class="text-xs font-semibold max-w-[85px] truncate">Izquvar</span>
+                </button>
+
+                <button onclick="toggleMobileDrawer()" aria-label="Menyuni ochish" class="xl:hidden p-2 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil menyu tortmasi -->
+        <div id="mobile-drawer" class="hidden xl:hidden mt-2 max-w-7xl mx-auto mystic-panel rounded-2xl p-4">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-amber-500/20 sm:hidden text-xs">
+                <span class="text-amber-400 font-bold">Oltin: <span id="mob-gold">100</span> tanga</span>
+                <span class="text-purple-300 font-bold">Tajriba: <span id="mob-xp">0</span> ball</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-semibold">
+                <button onclick="switchSection('home'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left">1. Bosh sahifa</button>
+                <button onclick="switchSection('map'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left">2. Sirli xarita</button>
+                <button onclick="switchSection('puzzles'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left">3. Jumboqlar</button>
+                <button onclick="switchSection('adventures'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left">4. Sarguzashtlar</button>
+                <button onclick="switchSection('rooms'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left">5. Yashirin xonalar</button>
+                <button onclick="switchSection('treasures'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left">6. Xazinalar</button>
+                <button onclick="switchSection('leaderboard'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left">7. O‘yinchilar reytingi</button>
+                <button onclick="switchSection('profile'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left">8. Shaxsiy kabinet</button>
+                <button onclick="switchSection('settings'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left">9. Sozlamalar</button>
+                <button onclick="switchSection('contact'); toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 text-left col-span-2 sm:col-span-1">10. Biz bilan bog‘lanish</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ASOSIY KONTENT MAYDONI -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ==================== 1. BOSH SAHIFA ==================== -->
+        <section id="sec-home" class="page-section space-y-10">
+            <div class="mystic-panel rounded-3xl p-6 sm:p-12 relative overflow-hidden">
+                <!-- Dekorativ nurlar -->
+                <div class="absolute -top-24 -right-24 w-80 h-80 bg-purple-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/15 rounded-full blur-[100px] pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                            <span>QADIMGI SIRLAR VA BILIMLAR ORDENI</span>
+                        </div>
+
+                        <h1 class="font-mystic font-black text-4xl sm:text-6xl lg:text-7xl tracking-wider text-gold-gradient leading-tight">
+                            MYSTERA
+                        </h1>
+                        <p class="font-mystic text-xl sm:text-2xl text-purple-200 tracking-wide">
+                            «Sirlar ortidagi haqiqat.»
+                        </p>
+                        <p class="text-sm sm:text-base text-stone-300 leading-relaxed max-w-2xl">
+                            Unutilgan qo‘lyozmalar, yashirin yerosti yo‘llari, qadimgi munajjimlarning jumboqlari va tilsimli xazinalar olamiga qadam qo‘ying. Har bir yechilgan sir sizni Buyuk Magistr unvoniga yaqinlashtiradi.
+                        </p>
+
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="switchSection('adventures')" class="btn-gold px-7 py-3.5 rounded-2xl text-sm flex items-center gap-2">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                                <span>Sarguzashtni boshlash</span>
+                            </button>
+                            <button onclick="switchSection('map')" class="btn-purple px-7 py-3.5 rounded-2xl text-sm font-semibold flex items-center gap-2">
+                                <i data-lucide="map" class="w-4 h-4 text-amber-300"></i>
+                                <span>Sirli xaritani ochish</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Aylanuvchi Sirli Astrolabiya SVG -->
+                    <div class="lg:col-span-5 flex items-center justify-center">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+                            <svg class="w-full h-full animate-astrolabe text-amber-400/80" viewBox="0 0 200 200" fill="none">
+                                <circle cx="100" cy="100" r="94" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 4"/>
+                                <circle cx="100" cy="100" r="82" stroke="#a855f7" stroke-width="1"/>
+                                <polygon points="100,12 176,144 24,144" stroke="currentColor" stroke-width="1.2" fill="rgba(212,175,55,0.04)"/>
+                                <polygon points="100,188 176,56 24,56" stroke="#a855f7" stroke-width="1.2" fill="rgba(124,58,237,0.04)"/>
+                            </svg>
+                            <svg class="w-44 h-44 sm:w-52 sm:h-52 absolute animate-astrolabe-rev text-amber-300" viewBox="0 0 120 120" fill="none">
+                                <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 6"/>
+                                <rect x="25" y="25" width="70" height="70" stroke="currentColor" stroke-width="1" transform="rotate(45 60 60)"/>
+                            </svg>
+                            <div class="absolute w-20 h-20 rounded-full bg-gradient-to-br from-amber-400/20 to-purple-700/40 border border-amber-400/60 flex flex-col items-center justify-center text-center shadow-2xl">
+                                <span class="text-[10px] uppercase text-amber-200">Daraja</span>
+                                <span id="hero-level" class="font-mystic font-black text-2xl text-amber-400">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tezkor statistika -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 pt-8 border-t border-amber-500/20">
+                    <div class="mystic-card p-4 rounded-2xl">
+                        <div class="text-xs text-stone-400">Joriy unvoningiz</div>
+                        <div id="home-rank-title" class="font-mystic font-bold text-base sm:text-lg text-amber-300 mt-1">Yangi Izquvar</div>
+                    </div>
+                    <div class="mystic-card p-4 rounded-2xl">
+                        <div class="text-xs text-stone-400">Tajriba ballari</div>
+                        <div class="font-mystic font-bold text-base sm:text-lg text-purple-300 mt-1"><span id="home-xp">0</span> ball</div>
+                    </div>
+                    <div class="mystic-card p-4 rounded-2xl">
+                        <div class="text-xs text-stone-400">Oltin tangalar</div>
+                        <div class="font-mystic font-bold text-base sm:text-lg text-amber-400 mt-1"><span id="home-gold">100</span> tanga</div>
+                    </div>
+                    <div class="mystic-card p-4 rounded-2xl">
+                        <div class="text-xs text-stone-400">Ochilgan hududlar</div>
+                        <div class="font-mystic font-bold text-base sm:text-lg text-emerald-400 mt-1"><span id="home-regions">2</span> / 10 hudud</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tezkor kirish kartalari va So'nggi harakatlar -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div onclick="switchSection('puzzles')" class="mystic-card p-6 rounded-2xl cursor-pointer">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="help-circle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-mystic font-bold text-lg text-amber-200 mb-1">30 ta Qadimiy Jumboq</h3>
+                        <p class="text-xs text-stone-400 leading-relaxed">Mantiq, tarix va koinot sirlariga oid jumboqlarni yeching va oltin yig‘ing.</p>
+                    </div>
+
+                    <div onclick="switchSection('rooms')" class="mystic-card p-6 rounded-2xl cursor-pointer">
+                        <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center mb-4">
+                            <i data-lucide="key-round" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-mystic font-bold text-lg text-purple-200 mb-1">5 ta Yashirin Xona</h3>
+                        <p class="text-xs text-stone-400 leading-relaxed">Maxfiy raqamli qulflar va ramzlar tilsimini buzib, noyob osori-atiqalarga ega bo‘ling.</p>
+                    </div>
+
+                    <div onclick="switchSection('treasures')" class="mystic-card p-6 rounded-2xl cursor-pointer">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="gem" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-mystic font-bold text-lg text-emerald-200 mb-1">Xazinalar Ombori</h3>
+                        <p class="text-xs text-stone-400 leading-relaxed">To‘plangan tilsimlar, kalitlar va orden yutuqlarini ko‘zdan kechiring.</p>
+                    </div>
+
+                    <div onclick="switchSection('leaderboard')" class="mystic-card p-6 rounded-2xl cursor-pointer">
+                        <div class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mb-4">
+                            <i data-lucide="crown" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-mystic font-bold text-lg text-rose-200 mb-1">Buyuk Izquvarlar Reytingi</h3>
+                        <p class="text-xs text-stone-400 leading-relaxed">Boshqa sir izlovchilar bilan bellashing va shon-sharaf taxtasida yuqoriga ko‘tariling.</p>
+                    </div>
+                </div>
+
+                <!-- So'nggi harakatlar jurnali -->
+                <div class="mystic-panel rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-mystic font-bold text-base text-amber-300 mb-4 flex items-center gap-2">
+                            <i data-lucide="scroll-text" class="w-4 h-4"></i> Izquvar Kundaligi
+                        </h3>
+                        <div id="activity-feed" class="space-y-3 text-xs max-h-64 overflow-y-auto pr-1">
+                            <!-- JS orqali to'ldiriladi -->
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-amber-500/20 text-[11px] text-stone-400">
+                        Barcha yutuqlaringiz avtomatik saqlanadi.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. SIRLI XARITA (10 TA HUDUD) ==================== -->
+        <section id="sec-map" class="page-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">SIRLI GEOGRAFIYA</span>
+                    <h2 class="font-mystic font-bold text-3xl sm:text-4xl text-gold-gradient mt-1">Qadimgi Sirlar Xaritasi</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-400 max-w-md">
+                    Tajriba ballari (XP) to‘plaganingiz sari yangi sirli hududlar ochiladi. Hudud ustiga bosib, uni tadqiq qiling.
+                </p>
+            </div>
+
+            <!-- Interaktiv SVG Xarita -->
+            <div class="mystic-panel rounded-3xl p-4 sm:p-6 overflow-hidden">
+                <div class="relative w-full aspect-[16/9] min-h-[340px] bg-[#0b0914] rounded-2xl border border-amber-500/30 overflow-hidden">
+                    <svg id="world-map-svg" viewBox="0 0 1000 560" class="w-full h-full">
+                        <defs>
+                            <radialGradient id="mapBg" cx="50%" cy="50%" r="65%">
+                                <stop offset="0%" stop-color="#22143d"/>
+                                <stop offset="100%" stop-color="#07060b"/>
+                            </radialGradient>
+                            <pattern id="gridPattern" width="50" height="50" patternUnits="userSpaceOnUse">
+                                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(212,175,55,0.07)" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="1000" height="560" fill="url(#mapBg)"/>
+                        <rect width="1000" height="560" fill="url(#gridPattern)"/>
+                        
+                        <!-- Qit'alar silueti (badiiy bezak) -->
+                        <path d="M120,140 Q240,80 370,130 T620,110 T860,160 Q910,290 820,410 T530,450 T220,420 Q100,310 120,140 Z" fill="rgba(212,175,55,0.05)" stroke="rgba(212,175,55,0.25)" stroke-width="2" stroke-dasharray="8 5"/>
+                        
+                        <!-- Yo'llar va nuqtalar JS orqali chiziladi -->
+                        <g id="map-paths"></g>
+                        <g id="map-nodes"></g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 10 ta hudud kartalari ro'yxati -->
+            <div id="map-regions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- ==================== 3. JUMBOQLAR (30 TA O'ZBEKCHA JUMBOQ) ==================== -->
+        <section id="sec-puzzles" class="page-section hidden space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-purple-400 uppercase">AQL VA ZAKOVAT SINOVI</span>
+                    <h2 class="font-mystic font-bold text-3xl sm:text-4xl text-gold-gradient mt-1">30 ta Sirli Jumboq</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+                    <span class="px-3.5 py-2 rounded-xl mystic-panel font-bold text-emerald-400">
+                        Yechilgan: <span id="puzzles-solved-count">0</span> / 30
+                    </span>
+                    <span class="px-3.5 py-2 rounded-xl mystic-panel font-bold text-amber-400">
+                        Ketma-ketlik bonusi: +<span id="puzzle-streak">0</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Filtrlar va Qidiruv -->
+            <div class="mystic-panel p-4 rounded-2xl flex flex-col md:flex-row gap-4 justify-between">
+                <div class="flex flex-wrap gap-2" id="puzzle-cat-filters">
+                    <button onclick="setPuzzleCategory('Barchasi')" class="puz-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-black">Barchasi</button>
+                    <button onclick="setPuzzleCategory('Mantiqiy')" class="puz-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10">Mantiqiy</button>
+                    <button onclick="setPuzzleCategory('Qadimiy yozuvlar')" class="puz-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10">Qadimiy yozuvlar</button>
+                    <button onclick="setPuzzleCategory('Matematika sirlari')" class="puz-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10">Matematika sirlari</button>
+                    <button onclick="setPuzzleCategory('Tabiat va koinot')" class="puz-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10">Tabiat va koinot</button>
+                    <button onclick="setPuzzleCategory('Tarixiy tilsimlar')" class="puz-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10">Tarixiy tilsimlar</button>
+                </div>
+
+                <div class="flex gap-2">
+                    <select id="puzzle-diff-filter" onchange="renderPuzzles()" class="px-3 py-2 rounded-xl bg-[#0e0b1a] border border-amber-500/30 text-xs focus:outline-none">
+                        <option value="Barchasi">Barcha darajalar</option>
+                        <option value="Oson">Oson</option>
+                        <option value="O‘rtacha">O‘rtacha</option>
+                        <option value="Qiyin">Qiyin</option>
+                    </select>
+                    <input type="text" id="puzzle-search" oninput="renderPuzzles()" placeholder="Jumboq qidirish..." class="px-3.5 py-2 rounded-xl bg-[#0e0b1a] border border-amber-500/30 text-xs focus:outline-none w-44 sm:w-56">
+                </div>
+            </div>
+
+            <!-- 30 ta jumboq ro'yxati -->
+            <div id="puzzles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- ==================== 4. SARGUZASHTLAR (10 TA INTERAKTIV DOSTON) ==================== -->
+        <section id="sec-adventures" class="page-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">TANLOVLAR VA TAQDIRLAR</span>
+                    <h2 class="font-mystic font-bold text-3xl sm:text-4xl text-gold-gradient mt-1">10 ta Sirli Sarguzasht</h2>
+                </div>
+                <span class="px-4 py-2 rounded-xl mystic-panel text-xs font-bold text-purple-300">
+                    Yakunlangan sarguzashtlar: <span id="adv-completed-count">0</span> / 10
+                </span>
+            </div>
+
+            <div id="adventures-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- ==================== 5. YASHIRIN XONALAR (5 TA MAXFIY XONA) ==================== -->
+        <section id="sec-rooms" class="page-section hidden space-y-6">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-purple-400 uppercase">MAXFIY QULFLAR VA TILSIMLAR</span>
+                <h2 class="font-mystic font-bold text-3xl sm:text-4xl text-gold-gradient mt-1">5 ta Yashirin Xona</h2>
+                <p class="text-xs sm:text-sm text-stone-400 mt-2">
+                    Har bir yashirin xona maxsus tilsim bilan qulflangan. Kodlarni toping, yulduzlarni moslang yoki sarguzashtlardan kalit qo‘lga kiriting.
+                </p>
+            </div>
+
+            <div id="secret-rooms-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- ==================== 6. XAZINALAR VA YUTUQLAR ==================== -->
+        <section id="sec-treasures" class="page-section hidden space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">OSORI-ATIQALAR VA DO‘KON</span>
+                    <h2 class="font-mystic font-bold text-3xl sm:text-4xl text-gold-gradient mt-1">Xazinalar Ombori</h2>
+                </div>
+                <div class="mystic-panel px-4 py-2.5 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-2">
+                    <i data-lucide="coins" class="w-4 h-4"></i> Sizning oltinlaringiz: <span id="vault-gold">100</span> tanga
+                </div>
+            </div>
+
+            <!-- To'plangan buyumlar -->
+            <div>
+                <h3 class="font-mystic font-bold text-xl text-amber-200 mb-4">To‘plangan Xazinalar va Kalitlar</h3>
+                <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+            </div>
+
+            <!-- Sirli Bozor (Oltin evaziga sotib olish) -->
+            <div>
+                <h3 class="font-mystic font-bold text-xl text-purple-200 mb-4">Alkimyogar Do‘koni (Oltin evaziga)</h3>
+                <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+            </div>
+
+            <!-- Yutuqlar (Nishonlar) -->
+            <div>
+                <h3 class="font-mystic font-bold text-xl text-emerald-200 mb-4">Orden Yutuqlari</h3>
+                <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. O'YINCHILAR REYTINGI ==================== -->
+        <section id="sec-leaderboard" class="page-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">SHON-SHARAF TAXTASI</span>
+                    <h2 class="font-mystic font-bold text-3xl sm:text-4xl text-gold-gradient mt-1">O‘yinchilar Reytingi</h2>
+                </div>
+                <input type="text" id="leaderboard-search" oninput="renderLeaderboard()" placeholder="Izquvar ismini qidirish..." class="px-4 py-2.5 rounded-xl mystic-panel text-xs focus:outline-none w-full md:w-64">
+            </div>
+
+            <div class="mystic-panel rounded-3xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-amber-500/10 text-amber-300 font-mystic uppercase text-xs border-b border-amber-500/20">
+                            <tr>
+                                <th class="py-4 px-5">O‘rin</th>
+                                <th class="py-4 px-5">Izquvar</th>
+                                <th class="py-4 px-5">Unvon</th>
+                                <th class="py-4 px-5">Jumboqlar</th>
+                                <th class="py-4 px-5">Hududlar</th>
+                                <th class="py-4 px-5 text-right">Tajriba (XP)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body" class="divide-y divide-amber-500/10">
+                            <!-- JS orqali to'ldiriladi -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. SHAXSIY KABINET ==================== -->
+        <section id="sec-profile" class="page-section hidden space-y-8">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-purple-400 uppercase">IZQUVAR GUVOHNOMASI</span>
+                <h2 class="font-mystic font-bold text-3xl sm:text-4xl text-gold-gradient mt-1">Shaxsiy Kabinet</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Profil kartasi -->
+                <div class="mystic-panel rounded-3xl p-6 text-center space-y-4">
+                    <div id="prof-avatar-box" class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-amber-500/30 to-purple-700/40 border-2 border-amber-400 flex items-center justify-center text-amber-300 shadow-xl">
+                        <!-- SVG avatar -->
+                    </div>
+                    <div>
+                        <h3 id="prof-name" class="font-mystic font-bold text-2xl text-amber-200">Mehmon Izquvar</h3>
+                        <p id="prof-alias" class="text-xs text-purple-300 mt-0.5">@sir_izlovchi</p>
+                        <div class="mt-2 inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-amber-300" id="prof-title">
+                            Yangi Izquvar
+                        </div>
+                    </div>
+                    <p id="prof-motto" class="text-xs italic text-stone-400">«Har bir qulfning o‘z kaliti bor.»</p>
+
+                    <!-- Daraja progressi -->
+                    <div class="pt-3 text-left">
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span>Daraja: <strong id="prof-level" class="text-amber-400">1</strong></span>
+                            <span id="prof-xp-next" class="text-stone-400">0 / 200 XP</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-black/60 overflow-hidden border border-amber-500/20">
+                            <div id="prof-xp-bar" class="h-full bg-gradient-to-r from-purple-500 to-amber-400 transition-all duration-500" style="width: 10%"></div>
+                        </div>
+                    </div>
+
+                    <div id="auth-status-actions" class="pt-2 flex gap-2 justify-center">
+                        <button onclick="toggleAuthTab('login')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold">Tizimga kirish</button>
+                        <button onclick="toggleAuthTab('register')" class="px-4 py-2 rounded-xl btn-gold text-xs">Ro‘yxatdan o‘tish</button>
+                    </div>
+                </div>
+
+                <!-- Ro'yxatdan o'tish / Kirish / Profilni tahrirlash shakli -->
+                <div class="lg:col-span-2 mystic-panel rounded-3xl p-6 sm:p-8">
+                    <div class="flex gap-2 border-b border-amber-500/20 pb-4 mb-6">
+                        <button onclick="toggleAuthTab('edit')" id="tab-btn-edit" class="auth-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-black">Profilni tahrirlash</button>
+                        <button onclick="toggleAuthTab('register')" id="tab-btn-register" class="auth-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5">Ro‘yxatdan o‘tish</button>
+                        <button onclick="toggleAuthTab('login')" id="tab-btn-login" class="auth-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5">Tizimga kirish</button>
+                    </div>
+
+                    <!-- Profilni tahrirlash -->
+                    <form id="form-edit-profile" onsubmit="saveProfileEdit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-300 mb-1.5">Ismingiz *</label>
+                                <input type="text" id="edit-name" required class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-300 mb-1.5">Taxallus *</label>
+                                <input type="text" id="edit-alias" required class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm focus:outline-none focus:border-amber-400">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-300 mb-1.5">Shaxsiy shior</label>
+                            <input type="text" id="edit-motto" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-300 mb-2">Sirli ramz (Avatar) tanlang</label>
+                            <div id="avatar-picker" class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+                                <!-- 8 ta maxsus SVG avatar JS orqali -->
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm">O‘zgarishlarni saqlash</button>
+                    </form>
+
+                    <!-- Ro'yxatdan o'tish -->
+                    <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-300 mb-1.5">Ism va familiya *</label>
+                                <input type="text" id="reg-name" placeholder="Masalan: Alisher Navoiy" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-300 mb-1.5">Elektron pochta *</label>
+                                <input type="email" id="reg-email" placeholder="izquvar@mystera.uz" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-300 mb-1.5">Maxfiy parol (kamida 6 belgi) *</label>
+                            <input type="password" id="reg-pass" placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm">
+                        </div>
+                        <button type="submit" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm">Orden a’zosiga aylanish</button>
+                    </form>
+
+                    <!-- Tizimga kirish -->
+                    <form id="form-login" onsubmit="handleLogin(event)" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-300 mb-1.5">Elektron pochta *</label>
+                            <input type="email" id="login-email" placeholder="izquvar@mystera.uz" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-300 mb-1.5">Maxfiy parol *</label>
+                            <input type="password" id="login-pass" placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm">
+                        </div>
+                        <button type="submit" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm">Tizimga kirish</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. SOZLAMALAR ==================== -->
+        <section id="sec-settings" class="page-section hidden space-y-6">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">TIZIM VA MUHIT BOSHQARUVI</span>
+                <h2 class="font-mystic font-bold text-3xl sm:text-4xl text-gold-gradient mt-1">Sozlamalar</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="mystic-panel rounded-3xl p-6 space-y-5">
+                    <h3 class="font-mystic font-bold text-lg text-amber-200">Tovush va Vizual Muhit</h3>
+                    
+                    <div class="flex items-center justify-between py-2 border-b border-amber-500/15">
+                        <div>
+                            <div class="text-sm font-semibold">Sirli tovush effektlari</div>
+                            <div class="text-xs text-stone-400">Jumboq yechilganda va xonalar ochilganda ohanglar</div>
+                        </div>
+                        <button id="set-sound-btn" onclick="toggleSoundSetting()" class="px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">Yoqilgan</button>
+                    </div>
+
+                    <div class="flex items-center justify-between py-2 border-b border-amber-500/15">
+                        <div>
+                            <div class="text-sm font-semibold">Oltin chang zarralari</div>
+                            <div class="text-xs text-stone-400">Orqa fondagi sehrli zarrachalar animatsiyasi</div>
+                        </div>
+                        <button id="set-particles-btn" onclick="toggleParticlesSetting()" class="px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">Yoqilgan</button>
+                    </div>
+
+                    <div class="flex items-center justify-between py-2">
+                        <div>
+                            <div class="text-sm font-semibold">Matn o‘lchami</div>
+                            <div class="text-xs text-stone-400">O‘qish qulayligi uchun shrift kattaligi</div>
+                        </div>
+                        <select id="set-font-size" onchange="changeFontSize(this.value)" class="px-3 py-2 rounded-xl bg-black/60 border border-amber-500/30 text-xs">
+                            <option value="small">Kichik</option>
+                            <option value="normal" selected>O‘rtacha</option>
+                            <option value="large">Katta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mystic-panel rounded-3xl p-6 space-y-5">
+                    <h3 class="font-mystic font-bold text-lg text-purple-200">Ma’lumotlar Xavfsizligi</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        Yutuqlaringizni nusxalab olishingiz yoki boshqa qurilmaga ko‘chirishingiz mumkin.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="exportProgress()" class="btn-purple px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i> Natijalarni yuklab olish
+                        </button>
+                        <button onclick="openResetConfirm()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 text-xs font-semibold flex items-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Barcha natijalarni tozalash
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 10. BIZ BILAN BOG'LANISH ==================== -->
+        <section id="sec-contact" class="page-section hidden space-y-8">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">SIRLAR KENGASHI BILAN ALOQA</span>
+                <h2 class="font-mystic font-bold text-3xl sm:text-4xl text-gold-gradient mt-1">Biz Bilan Bog‘lanish</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Murojaat va yangi jumboq taklif qilish formasi -->
+                <form onsubmit="submitContactForm(event)" class="mystic-panel rounded-3xl p-6 sm:p-8 space-y-4" novalidate>
+                    <h3 class="font-mystic font-bold text-lg text-amber-200">Maktub yoki Yangi Jumboq Yuborish</h3>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-300 mb-1">Ismingiz *</label>
+                        <input type="text" id="cnt-name" placeholder="Ismingizni yozing" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm">
+                        <p id="cnt-err-name" class="text-xs text-rose-400 mt-1 hidden">Iltimos, ismingizni kamida 2 ta harf bilan kiriting.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-300 mb-1">Elektron pochta *</label>
+                        <input type="email" id="cnt-email" placeholder="sizning@pochta.uz" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm">
+                        <p id="cnt-err-email" class="text-xs text-rose-400 mt-1 hidden">To‘g‘ri elektron pochta manzilini kiriting.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-300 mb-1">Murojaat turi</label>
+                        <select id="cnt-topic" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0a18] border border-amber-500/30 text-sm">
+                            <option value="Yangi jumboq taklifi">Yangi jumboq taklif qilish</option>
+                            <option value="Sarguzasht g‘oyasi">Yangi sarguzasht g‘oyasi</option>
+                            <option value="Texnik savol">Texnik yordam va savollar</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-300 mb-1">Xabaringiz *</label>
+                        <textarea id="cnt-msg" rows="4" placeholder="Xabaringiz yoki jumboq matnini yozing..." class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-sm"></textarea>
+                        <p id="cnt-err-msg" class="text-xs text-rose-400 mt-1 hidden">Xabar matni kamida 10 ta belgidan iborat bo‘lishi shart.</p>
+                    </div>
+
+                    <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> Kengashga yuborish (+15 XP)
+                    </button>
+                </form>
+
+                <!-- Ko'p beriladigan savollar -->
+                <div class="space-y-4">
+                    <h3 class="font-mystic font-bold text-lg text-purple-200">Ko‘p So‘raladigan Savollar</h3>
+                    <div class="mystic-panel rounded-2xl p-5">
+                        <h4 class="font-bold text-sm text-amber-300 mb-1.5">Yangi hududlar qanday ochiladi?</h4>
+                        <p class="text-xs text-stone-300 leading-relaxed">Jumboqlarni yechish, sarguzashtlarni yakunlash va yashirin xonalarni ochish orqali tajriba ballari (XP) yig‘asiz. Har bir hudud uchun belgilangan ball to‘planganda u avtomatik ochiladi.</p>
+                    </div>
+                    <div class="mystic-panel rounded-2xl p-5">
+                        <h4 class="font-bold text-sm text-amber-300 mb-1.5">Oltin tangalar nima uchun kerak?</h4>
+                        <p class="text-xs text-stone-300 leading-relaxed">Oltin tangalar yordamida qiyin jumboqlarga maslahat olishingiz hamda Alkimyogar do‘konidan maxsus kalitlar va xazinalar xarid qilishingiz mumkin.</p>
+                    </div>
+                    <div class="mystic-panel rounded-2xl p-5">
+                        <h4 class="font-bold text-sm text-amber-300 mb-1.5">Yashirin xonalarning kodlari qayerda?</h4>
+                        <p class="text-xs text-stone-300 leading-relaxed">Ba’zi xonalarning kodlari xonaning o‘zidagi topishmoq ichida yashiringan, ayrimlari uchun esa avval muayyan sarguzashtni yakunlab kalit topish talab etiladi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-amber-500/20 mt-16 py-8 px-4 sm:px-6 text-center text-xs text-stone-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-mystic font-bold text-amber-400 tracking-widest">MYSTERA — Sirlar ortidagi haqiqat.</div>
+            <div>Barcha huquqlar himoyalangan. Qadimiy Sirlar Ordeni © 2026</div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALLAR ==================== -->
+
+    <!-- 1. XARITA HUDUDI BATAFSIL MODALI -->
+    <div id="modal-region" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="mystic-panel rounded-3xl max-w-xl w-full p-6 sm:p-8 relative">
+            <button onclick="closeModal('modal-region')" class="absolute top-5 right-5 p-2 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <span id="reg-modal-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">Ochilgan hudud</span>
+            <h3 id="reg-modal-title" class="font-mystic font-bold text-2xl text-gold-gradient mt-3 mb-3">Hudud nomi</h3>
+            <p id="reg-modal-lore" class="text-sm text-stone-300 leading-relaxed mb-5">Hudud afsonasi...</p>
+            <div id="reg-modal-action" class="p-4 rounded-2xl bg-purple-950/50 border border-purple-500/30 mb-5">
+                <!-- Tadqiq qilish tugmasi -->
+            </div>
+            <div class="flex justify-end">
+                <button onclick="closeModal('modal-region')" class="px-5 py-2.5 rounded-xl bg-white/10 text-xs font-bold">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SARGUZASHT O'YIN MODALI -->
+    <div id="modal-adventure" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="mystic-panel rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('modal-adventure')" class="absolute top-5 right-5 p-2 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <div class="text-xs font-bold text-amber-400 uppercase mb-1" id="adv-modal-step">1-bosqich</div>
+            <h3 id="adv-modal-title" class="font-mystic font-bold text-2xl text-gold-gradient mb-4">Sarguzasht nomi</h3>
+            <p id="adv-modal-text" class="text-sm sm:text-base text-stone-200 leading-relaxed mb-6 p-4 rounded-2xl bg-black/40 border border-amber-500/20">Voqea matni...</p>
+            <div id="adv-modal-choices" class="space-y-3">
+                <!-- Tanlov tugmalari -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. YASHIRIN XONA QULFI MODALI -->
+    <div id="modal-room" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="mystic-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 relative">
+            <button onclick="closeModal('modal-room')" class="absolute top-5 right-5 p-2 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <h3 id="room-modal-title" class="font-mystic font-bold text-2xl text-gold-gradient mb-2">Xona nomi</h3>
+            <p id="room-modal-riddle" class="text-xs sm:text-sm text-purple-200 mb-5 leading-relaxed">Xona qulfi siri...</p>
+            <div id="room-modal-body" class="space-y-4">
+                <!-- Qulf mexanizmi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. UMUMIY QIDIRUV MODALI -->
+    <div id="modal-search" class="fixed inset-0 z-[85] hidden items-start justify-center pt-20 p-4 bg-black/80 backdrop-blur-md">
+        <div class="mystic-panel rounded-3xl max-w-xl w-full p-6">
+            <div class="flex items-center gap-3 border-b border-amber-500/30 pb-3 mb-4">
+                <i data-lucide="search" class="w-5 h-5 text-amber-400"></i>
+                <input type="text" id="global-search-input" oninput="runGlobalSearch(this.value)" placeholder="Hudud, jumboq, sarguzasht yoki xona qidiring..." class="w-full bg-transparent text-sm focus:outline-none">
+                <button onclick="closeModal('modal-search')" class="p-1 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="global-search-results" class="max-h-72 overflow-y-auto space-y-2 text-xs">
+                <p class="text-stone-400 text-center py-6">Qidirish uchun kamida 2 ta harf kiriting...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. TASDIQLASH MODALI (NATIJALARNI TOZALASH) -->
+    <div id="modal-confirm" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="mystic-panel rounded-3xl max-w-md w-full p-6 text-center space-y-4">
+            <div class="w-12 h-12 mx-auto rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-mystic font-bold text-xl text-rose-300">Ishonchingiz komilmi?</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">
+                Barcha yechilgan jumboqlar, ochilgan hududlar, oltin tangalar va sarguzasht natijalari butunlay o‘chiriladi.
+            </p>
+            <div class="flex gap-3 justify-center pt-2">
+                <button onclick="closeModal('modal-confirm')" class="px-5 py-2.5 rounded-xl bg-white/10 text-xs font-bold">Bekor qilish</button>
+                <button onclick="confirmFullReset()" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Ha, tozalamoqchiman</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 1. OVOZ SINTEZATORI (WEB AUDIO API) ====================
+        const AudioEngine = {
+            ctx: null,
+            play(type) {
+                if (!state.settings.sound) return;
+                try {
+                    if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    if (type === 'success') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(523.25, now);
+                        osc.frequency.exponentialRampToValueAtTime(880, now + 0.35);
+                        gain.gain.setValueAtTime(0.12, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                        osc.start(now);
+                        osc.stop(now + 0.4);
+                    } else if (type === 'unlock') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(330, now);
+                        osc.frequency.setValueAtTime(440, now + 0.12);
+                        osc.frequency.setValueAtTime(659.25, now + 0.24);
+                        gain.gain.setValueAtTime(0.15, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                        osc.start(now);
+                        osc.stop(now + 0.55);
+                    } else if (type === 'error') {
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(160, now);
+                        osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+                        osc.start(now);
+                        osc.stop(now + 0.26);
+                    } else {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(600, now);
+                        gain.gain.setValueAtTime(0.04, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                        osc.start(now);
+                        osc.stop(now + 0.08);
+                    }
+                } catch (e) {}
+            }
+        };
+
+        // ==================== 2. 30 TA O'ZBEKCHA JUMBOQ MA'LUMOTLARI ====================
+        const PUZZLES = [
+            { id: 1, cat: "Mantiqiy", diff: "Oson", q: "O‘zi suvdan tug‘iladi, lekin suvga tushsa o‘ladi. U nima?", a: ["tuz"], hint: "Ovqatga ta’m beruvchi oq kristall.", xp: 25, gold: 15 },
+            { id: 2, cat: "Tabiat va koinot", diff: "Oson", q: "Kunduzi ko‘rinmaydi, kechasi esa butun osmonni bezaydi. Ular nima?", a: ["yulduz", "yulduzlar"], hint: "Tungi osmondagi miltillovchi chiroqlar.", xp: 25, gold: 15 },
+            { id: 3, cat: "Mantiqiy", diff: "Oson", q: "Qancha ko‘p olsangiz, shuncha kattalashadi. Bu nima?", a: ["chuqur", "o'ra", "ora"], hint: "Yerni qaziganda hosil bo‘ladigan bo‘shliq.", xp: 25, gold: 15 },
+            { id: 4, cat: "Tarixiy tilsimlar", diff: "Oson", q: "Samarqandda Mirzo Ulug‘bek qurdirgan yulduzlarni kuzatish maskani nima deb ataladi?", a: ["rasadxona", "ulug'bek rasadxonasi"], hint: "Sekstant asbobi joylashgan qadimiy inshoot.", xp: 30, gold: 20 },
+            { id: 5, cat: "Matematika sirlari", diff: "Oson", q: "Bir daraxtda 12 ta shox, har shoxda 4 tadan uya, har uyada 7 tadan tuxum bor. Bu nimaning ramzi?", a: ["yil", "bir yil", "taqvim"], hint: "Oylar, haftalar va kunlar sonini eslang.", xp: 30, gold: 20 },
+            { id: 6, cat: "Qadimiy yozuvlar", diff: "Oson", q: "Tilsiz, lekin hamma tilda gapiradi; jonsiz, lekin ming yillik sirlarni saqlaydi. U nima?", a: ["kitob", "qo'lyozma"], hint: "Varaqlaridan bilim olinadigan xazina.", xp: 25, gold: 15 },
+            { id: 7, cat: "Mantiqiy", diff: "O‘rtacha", q: "Men sizga tegishliman, lekin mendan boshqalar sizdan ko‘ra ko‘proq foydalanadi. Men nimaman?", a: ["ism", "ismim", "ismingiz"], hint: "Sizni chaqirishganda aytiladigan so‘z.", xp: 40, gold: 25 },
+            { id: 8, cat: "Tabiat va koinot", diff: "O‘rtacha", q: "Oyog‘i yo‘q yuradi, qanoti yo‘q uchadi, ko‘zi yo‘q yig‘laydi. U nima?", a: ["bulut"], hint: "Osmonda suzib yuruvchi yomg‘ir manbai.", xp: 40, gold: 25 },
+            { id: 9, cat: "Matematika sirlari", diff: "O‘rtacha", q: "Qadimiy sandiq kodi 3 ta raqamdan iborat: birinchi raqam ikkinchisidan 2 ga katta, uchinchisi esa birinchisining yarmiga teng. Hammasi yig‘indisi 13. Kod nechchi?", a: ["643"], hint: "Birinchi raqam 6 deb o‘ylab ko‘ring: 6, 4, 3.", xp: 50, gold: 30 },
+            { id: 10, cat: "Tarixiy tilsimlar", diff: "O‘rtacha", q: "Buyuk Ipak yo‘lining yuragi bo‘lgan, «Yer yuzining sayqali» deb nom olgan shahar qaysi?", a: ["samarqand"], hint: "Registon maydoni joylashgan qadimiy poytaxt.", xp: 35, gold: 20 },
+            { id: 11, cat: "Qadimiy yozuvlar", diff: "O‘rtacha", q: "Ushbu shifrlangan so‘zni oching (har bir harf alifboda 1 o‘rin oldinga surilgan): «TJS» — asl so‘z nima?", a: ["sir"], hint: "T -> S, J -> I, S -> R.", xp: 45, gold: 30 },
+            { id: 12, cat: "Mantiqiy", diff: "O‘rtacha", q: "Kechasi keladi, lekin uni hech kim o‘g‘irlamagan; kunduzi yo‘qoladi, lekin hech kim yashirmagan. U nima?", a: ["qorong'ulik", "tun", "zulmat"], hint: "Yorug‘lik ketganda paydo bo‘ladigan holat.", xp: 40, gold: 25 },
+            { id: 13, cat: "Tabiat va koinot", diff: "O‘rtacha", q: "Qaysi sayyora Quyosh tizimida eng katta bo‘lib, o‘zining ulkan qizil bo‘roni bilan mashhur?", a: ["yupiter", "mushtariy"], hint: "Qadimda Mushtariy deb atalgan gaz giganti.", xp: 40, gold: 25 },
+            { id: 14, cat: "Matematika sirlari", diff: "O‘rtacha", q: "1 dan 100 gacha bo‘lgan sonlar orasida nechta «9» raqami uchraydi?", a: ["20", "yigirma"], hint: "9, 19, 29... va 90 dan 99 gacha bo‘lgan barcha sonlarni sanang.", xp: 50, gold: 30 },
+            { id: 15, cat: "Tarixiy tilsimlar", diff: "O‘rtacha", q: "«Tib qonunlari» asarini yozib, jahon tabobatiga asos solgan buyuk alloma kim?", a: ["ibn sino", "abu ali ibn sino"], hint: "Buxoroning Afshona qishlog‘ida tug‘ilgan hakim.", xp: 35, gold: 20 },
+            { id: 16, cat: "Qadimiy yozuvlar", diff: "Qiyin", q: "Teskari o‘qilsa ham, to‘g‘ri o‘qilsa ham bir xil ma’no beradigan o‘zbekcha so‘z (masalan, non yoki kiyik). «AZIZA» so‘zining palindrom jufti — o‘n yillik ma’nosini beruvchi so‘z nima?", a: ["asr"], hint: "Yo‘q, teskari o‘qilganda bir xil: «QAVOQ» yoki «TUT» — 3 harfli shirin meva nomini yozing.", xp: 55, gold: 35 },
+            { id: 17, cat: "Mantiqiy", diff: "Qiyin", q: "Uning shaharlari bor, lekin uylari yo‘q; tog‘lari bor, lekin daraxtlari yo‘q; daryolari bor, lekin baliqlari yo‘q. U nima?", a: ["xarita"], hint: "Sayohatchilar yo‘l topish uchun foydalanadigan chizma.", xp: 55, gold: 35 },
+            { id: 18, cat: "Matematika sirlari", diff: "Qiyin", q: "Qadimgi xazina xonasida 3 ta sham yonib turibdi. Shamol esib 2 tasini o‘chirdi. Ertalab nechta sham qoladi?", a: ["2", "ikkita"], hint: "Yonib turgan sham erib tugaydi, o‘chganlari esa qoladi.", xp: 60, gold: 40 },
+            { id: 19, cat: "Tabiat va koinot", diff: "Qiyin", q: "U har soniyada harakatlanadi, lekin hech qachon joyidan jilmaydi. Uni faqat kuzatish mumkin, ushlab bo‘lmaydi. U nima?", a: ["vaqt"], hint: "Soat millari o‘lchaydigan mavhum tushuncha.", xp: 55, gold: 35 },
+            { id: 20, cat: "Tarixiy tilsimlar", diff: "Qiyin", q: "Al-Xorazmiy asos solgan va bugungi kunda barcha kompyuter dasturlarining poydevori bo‘lgan tushuncha nima?", a: ["algoritm"], hint: "Alloma nomining lotincha talaffuzidan kelib chiqqan so‘z.", xp: 60, gold: 40 },
+            { id: 21, cat: "Mantiqiy", diff: "Oson", q: "Qaysi idishdan hech qachon ovqat yeb bo‘lmaydi?", a: ["bo'sh", "bosh idish", "bo'sh idish"], hint: "Ichida hech narsa bo‘lmagan idish.", xp: 25, gold: 15 },
+            { id: 22, cat: "Tabiat va koinot", diff: "Oson", q: "O‘zi ko‘rinmaydi, lekin daraxtlarni egadi, bulutlarni haydaydi. U nima?", a: ["shamol"], hint: "Havoning kuchli harakati.", xp: 25, gold: 15 },
+            { id: 23, cat: "Qadimiy yozuvlar", diff: "O‘rtacha", q: "Qadimgi qo‘lyozmada shunday yozilgan: «Men boshlanishiman — Koinotning, oxiriman — Vaqtning, o‘rtasiman — Kunning». Bu qaysi harf?", a: ["k", "t", "n"], hint: "«Koinot» so‘zining birinchi harfi.", xp: 45, gold: 25 },
+            { id: 24, cat: "Matematika sirlari", diff: "Qiyin", q: "Fibonachchi sirli ketma-ketligining keyingi sonini toping: 1, 1, 2, 3, 5, 8, 13, ?", a: ["21"], hint: "Oldingi ikkita sonni qo‘shing (8 + 13).", xp: 60, gold: 40 },
+            { id: 25, cat: "Tarixiy tilsimlar", diff: "O‘rtacha", q: "Xorazmshohlar davrida qadimiy qo‘lyozmalar va olimlar to‘plangan mashhur ilm markazi nima deb atalgan?", a: ["ma'mun akademiyasi", "mamun akademiyasi"], hint: "Xiva va Ko‘hna Urganch tarixi bilan bog‘liq akademiya.", xp: 45, gold: 30 },
+            { id: 26, cat: "Mantiqiy", diff: "O‘rtacha", q: "Quyosh nurida tug‘iladi, qorong‘ulikda g‘oyib bo‘ladi, siz qayoqqa yursangiz ergashadi. U nima?", a: ["soya"], hint: "Yorug‘lik to‘silganda yerda hosil bo‘ladigan shakl.", xp: 35, gold: 20 },
+            { id: 27, cat: "Tabiat va koinot", diff: "Qiyin", q: "Koinotdagi shunday sirli obyektki, uning tortishish kuchidan hatto yorug‘lik nuri ham qochib qutula olmaydi. U nima?", a: ["qora tuynuk"], hint: "Ikki so‘zdan iborat kosmik hodisa.", xp: 65, gold: 45 },
+            { id: 28, cat: "Qadimiy yozuvlar", diff: "Qiyin", q: "Raqamlar harflarni bildiradi: 13-25-19-20-5-18-1. Bu qaysi so‘z?", a: ["mystera"], hint: "Ushbu sirli platformaning nomi.", xp: 65, gold: 45 },
+            { id: 29, cat: "Matematika sirlari", diff: "Oson", q: "Agar 5 ta mushuk 5 ta sichqonni 5 daqiqada tutsa, 1 ta mushuk 1 ta sichqonni necha daqiqada tutadi?", a: ["5", "besh"], hint: "Har bir mushuk o‘z sichqonini bir vaqtda tutadi.", xp: 30, gold: 20 },
+            { id: 30, cat: "Tarixiy tilsimlar", diff: "Qiyin", q: "Alisher Navoiyning besh dostondan iborat buyuk asarlar majmuasi qanday nomlanadi?", a: ["xamsa"], hint: "Arabcha «beshlik» ma’nosini bildiruvchi nom.", xp: 55, gold: 35 }
+        ];
+
+        // ==================== 3. 10 TA XARITA HUDUDI ====================
+        const MAP_REGIONS = [
+            { id: 1, name: "Qadimgi Samarqand Yerosti Yo‘llari", reqXp: 0, x: 220, y: 210, lore: "Registon ostidagi sirli g‘orlarda qadimiy munajjimlarning oltin xaritalari yashiringan.", rewardXp: 40, rewardGold: 30 },
+            { id: 2, name: "Oltin Qumlar Vohasi", reqXp: 0, x: 350, y: 340, lore: "Qizilqum bag‘ridagi bu vohada faqat yarim tunda ko‘rinadigan ko‘zgu quduq joylashgan.", rewardXp: 45, rewardGold: 35 },
+            { id: 3, name: "Binafsha Tumanlar Tog‘i", reqXp: 100, x: 470, y: 180, lore: "Baland cho‘qqilarni qoplagan binafsha tuman ichida shamol ovozi qadimgi bashoratlarni pichirlaydi.", rewardXp: 60, rewardGold: 45 },
+            { id: 4, name: "Unutilgan Kutubxona", reqXp: 200, x: 590, y: 270, lore: "Ming yillik pergamentlar va o‘z-o‘zidan varaqalanuvchi kitoblar saqlanadigan sokin koshona.", rewardXp: 75, rewardGold: 55 },
+            { id: 5, name: "Sirli Ko‘l Tubi", reqXp: 320, x: 430, y: 420, lore: "Billur suv ostida qadimgi sivilizatsiyaning nur taratuvchi ibodatxonasi mudrab yotibdi.", rewardXp: 90, rewardGold: 65 },
+            { id: 6, name: "Vaqt Minorasi", reqXp: 450, x: 710, y: 160, lore: "Uchta teskari yuruvchi soat millari o‘tmish, bugun va kelajak eshiklarini boshqaradi.", rewardXp: 110, rewardGold: 80 },
+            { id: 7, name: "Soya Qal’asi", reqXp: 600, x: 780, y: 310, lore: "Qora marmardan qurilgan ushbu qal’ada soyalar o‘z egalaridan mustaqil harakatlanadi.", rewardXp: 130, rewardGold: 95 },
+            { id: 8, name: "Quyosh Ibodatxonasi", reqXp: 780, x: 640, y: 430, lore: "Oltin linzalar orqali quyosh nurini bir nuqtaga jamlab, yashirin yozuvlarni yorituvchi maskan.", rewardXp: 150, rewardGold: 110 },
+            { id: 9, name: "Abadiy Muzlik G‘ori", reqXp: 980, x: 860, y: 220, lore: "Muz kristallari ichida qadimiy ajdodlarning xotiralari va tilsimli kalitlar muhrlangan.", rewardXp: 180, rewardGold: 130 },
+            { id: 10, name: "Muqaddas Taqdir Darvozasi", reqXp: 1200, x: 880, y: 410, lore: "MYSTERA olamining eng oliy cho‘qqisi. Bu yerda sirlar ortidagi mutlaq haqiqat ochiladi.", rewardXp: 250, rewardGold: 200 }
+        ];
+
+        // ==================== 4. 10 TA INTERAKTIV SARGUZASHT ====================
+        const ADVENTURES = [
+            {
+                id: 1, title: "Afrosiyobning Yo‘qolgan Muhri", diff: "Oson", xp: 80, gold: 50, itemReward: "Afrosiyob Muhri",
+                steps: [
+                    { text: "Tungi Samarqand. Qadimiy Afrosiyob tepaligi ostida yarim ko‘milgan marmar eshikni topdingiz. Eshikda ikki xil belgi bor: Quyosh va Yarim oy.", choices: [
+                        { label: "Quyosh belgisini bosish", next: 1 },
+                        { label: "Yarim oy belgisini bosish", next: 2 }
+                    ]},
+                    { text: "Quyosh belgisi oltin nur sochdi va tor yo‘lak ochildi. Ichkarida ikki sandiq turibdi: biri bezakli, ikkinchisi oddiy loydan yasalgan.", choices: [
+                        { label: "Oddiy loy sandiqni ochish", next: 3 },
+                        { label: "Bezakli oltin sandiqni ochish", next: 2 }
+                    ]},
+                    { text: "Tuzoq ishga tushdi! Qum soati aylana boshladi va xonaga uyqu gazi tarqaldi. Siz zudlik bilan orqaga chekindingiz, lekin tajriba orttirdingiz.", choices: [
+                        { label: "Qaytadan sinab ko‘rish", next: 0 }
+                    ]},
+                    { text: "Tabriklaymiz! Oddiy loy sandiq ichidan afsonaviy «Afrosiyob Muhri» va oltin tangalar chiqdi!", finish: true }
+                ]
+            },
+            {
+                id: 2, title: "Munajjimning Sirli Xaritasi", diff: "Oson", xp: 90, gold: 60, itemReward: "Yulduzli Astrolabiya",
+                steps: [
+                    { text: "Eski rasadxona chodirida Mirzo Ulug‘bek shogirdining yashirin kundaligini topdingiz. Unda uchta yulduz turkumi ko‘rsatilgan.", choices: [
+                        { label: "Katta Ayiq yulduziga teleskopni qaratish", next: 1 },
+                        { label: "Somon yo‘li markazini kuzatish", next: 2 }
+                    ]},
+                    { text: "Teleskop linzasida yashirin nur sinib, devordagi maxfiy tokchani yoritdi. Tokchada qulflangan quti bor.", choices: [
+                        { label: "Kundalikdagi 729 raqamini terish", next: 3 },
+                        { label: "Qutini kuch bilan ochishga urinish", next: 2 }
+                    ]},
+                    { text: "Noto‘g‘ri harakat! Tokcha avtomatik yopilib, qadimiy himoya mexanizmi ishga tushdi.", choices: [
+                        { label: "Boshidan boshlash", next: 0 }
+                    ]},
+                    { text: "Quti ochildi! Ichidan «Yulduzli Astrolabiya» va 60 oltin tanga qo‘lga kiritildi!", finish: true }
+                ]
+            },
+            {
+                id: 3, title: "Qizilqum Sarobi Ortidagi Qal’a", diff: "O‘rtacha", xp: 110, gold: 75, itemReward: "Qum Soati Tilsimi",
+                steps: [
+                    { text: "Cho‘l o‘rtasida qum bo‘roni tindi va ko‘z o‘ngingizda billur minora paydo bo‘ldi. Darvoza oldida tosh haykal savol berdi: «Meni sindirmasdan ishlata olmaysan, men nimaman?»", choices: [
+                        { label: "«Tuxum» deb javob berish", next: 1 },
+                        { label: "«Oyna» deb javob berish", next: 2 }
+                    ]},
+                    { text: "Haykal bosh irg‘adi va darvoza ochildi. Ichkarida uchta ko‘prik bor: Oltin, Shisha va Arqon ko‘prik.", choices: [
+                        { label: "Shisha ko‘prikdan ehtiyotkorlik bilan o‘tish", next: 3 },
+                        { label: "Oltin ko‘prikdan yugurib o‘tish", next: 2 }
+                    ]},
+                    { text: "Sarob yo‘qoldi va siz yana qum tepaliklari orasida qoldingiz. Yo‘lni qaytadan topish kerak.", choices: [
+                        { label: "Yana urinib ko‘rish", next: 0 }
+                    ]},
+                    { text: "Ajoyib! Siz qal’a markaziga yetib keldingiz va «Qum Soati Tilsimi»ni qo‘lga kiritdingiz!", finish: true }
+                ]
+            },
+            {
+                id: 4, title: "Unutilgan Kutubxona Soya Qo‘riqchisi", diff: "O‘rtacha", xp: 120, gold: 80, itemReward: "Alkimyogar Kaliti",
+                steps: [
+                    { text: "Kutubxonaning taqiqlangan bo‘limiga kirdingiz. Havoda suzib yurgan shamlar yo‘l ko‘rsatmoqda. Bir kitob o‘z-o‘zidan ochildi.", choices: [
+                        { label: "Kitobdagi she’rni ovoz chiqarib o‘qish", next: 1 },
+                        { label: "Kitobni yopib, javon ortiga qarash", next: 2 }
+                    ]},
+                    { text: "Javonlar ikki tomonga surilib, maxfiy laboratoriya eshigi ko‘rindi. Stol ustida ko‘k va oltin rangli ikkita kalit turibdi.", choices: [
+                        { label: "Oltin kalitni olish", next: 3 },
+                        { label: "Ko‘k kalitni olish", next: 2 }
+                    ]},
+                    { text: "Kutubxona qo‘riqchisi sizni tashqariga chiqarib qo‘ydi. Qaytadan kirishga harakat qiling.", choices: [
+                        { label: "Qaytadan kirish", next: 0 }
+                    ]},
+                    { text: "Siz «Alkimyogar Kaliti»ni qo‘lga kiritdingiz! Bu kalit yashirin xonalardan birini ochishga yordam beradi.", finish: true }
+                ]
+            },
+            {
+                id: 5, title: "Ko‘k Ko‘l Tubidagi Marvarid", diff: "O‘rtacha", xp: 130, gold: 90, itemReward: "Suv Osti Gavhari",
+                steps: [
+                    { text: "Tog‘ bag‘ridagi sirli ko‘l tubida nur sochayotgan gumbaz ko‘rinmoqda. Maxsus nafas olish tilsimi bilan suvga sho‘ng‘idingiz.", choices: [
+                        { label: "Gumbazning sharqiy eshigidan kirish", next: 1 },
+                        { label: "G‘arbiy teshikdan suzib kirish", next: 2 }
+                    ]},
+                    { text: "Ichkarida suv yo‘q! Quruq zalda uchta chig‘anoq turibdi. O‘rtadagisidan mayin musiqa eshitilmoqda.", choices: [
+                        { label: "O‘rtadagi chig‘anoqni ochish", next: 3 },
+                        { label: "Chetdagi katta chig‘anoqni ochish", next: 2 }
+                    ]},
+                    { text: "Kuchli suv oqimi sizni qirg‘oqqa chiqarib tashladi.", choices: [
+                        { label: "Qayta sho‘ng‘ish", next: 0 }
+                    ]},
+                    { text: "Chig‘anoq ichidan nurli «Suv Osti Gavhari» chiqdi!", finish: true }
+                ]
+            },
+            {
+                id: 6, title: "Vaqt Minorasining Sinovi", diff: "Qiyin", xp: 150, gold: 100, itemReward: "Abadiyat Tishli G‘ildiragi",
+                steps: [
+                    { text: "Vaqt minorasining eng yuqori qavatidasiz. Ulkan mexanizm to‘xtab qolgan. Uni yurgizish uchun uchta richagdan birini tortish kerak.", choices: [
+                        { label: "Bronza richagni tortish", next: 1 },
+                        { label: "Temir richagni tortish", next: 2 }
+                    ]},
+                    { text: "Mexanizm jonlandi! Endi soat siferblatida 12:00 ni to‘g‘rilash kerak.", choices: [
+                        { label: "Millarni quyosh yo‘nalishida aylantirish", next: 3 },
+                        { label: "Millarni teskari aylantirish", next: 2 }
+                    ]},
+                    { text: "Vaqt girdobi sizni boshlang‘ich nuqtaga qaytardi!", choices: [
+                        { label: "Qayta urinish", next: 0 }
+                    ]},
+                    { text: "Minora yana ishga tushdi va sizga «Abadiyat Tishli G‘ildiragi»ni taqdim etdi!", finish: true }
+                ]
+            },
+            {
+                id: 7, title: "Soya Qal’asining Maxfiy Majlisi", diff: "Qiyin", xp: 160, gold: 110, itemReward: "Tun Paltosi",
+                steps: [
+                    { text: "Qal’a darvozasi oldida niqobli soqchi sizdan orden parolini so‘radi.", choices: [
+                        { label: "«Sirlar ortidagi haqiqat» deyish", next: 1 },
+                        { label: "«Oltin va qudrat» deyish", next: 2 }
+                    ]},
+                    { text: "Soqchi ta’zim qilib yo‘l ochdi. Zalda magistrlar kengashi o‘tiribdi. Sizga sinov topshirig‘i berildi.", choices: [
+                        { label: "Sukunat qasamini qabul qilish", next: 3 },
+                        { label: "Hokimiyat talab qilish", next: 2 }
+                    ]},
+                    { text: "Soqchilar sizni qal’a tashqarisiga kuzatib qo‘ydi.", choices: [
+                        { label: "Qaytadan kelish", next: 0 }
+                    ]},
+                    { text: "Siz kengash ishonchini qozondingiz va «Tun Paltosi» artefaktiga ega bo‘ldingiz!", finish: true }
+                ]
+            },
+            {
+                id: 8, title: "Quyosh Ibodatxonasi Linzasi", diff: "Qiyin", xp: 175, gold: 120, itemReward: "Quyosh Kristalli",
+                steps: [
+                    { text: "Peshin vaqti. Ibodatxona gumbazidan tushayotgan quyosh nurini uchta ko‘zgu orqali mehrobga yo‘naltirish kerak.", choices: [
+                        { label: "Ko‘zgularni 45 daraja burchakka burish", next: 1 },
+                        { label: "Ko‘zgularni gorizontal qo‘yish", next: 2 }
+                    ]},
+                    { text: "Oltin nur mehrobdagi qadimiy yozuvni yoritdi va yer ostidan zinapoya ko‘tarildi.", choices: [
+                        { label: "Zinapoyadan pastga tushish", next: 3 },
+                        { label: "Ko‘zgularni joyidan olishga urinish", next: 2 }
+                    ]},
+                    { text: "Quyosh nuri so‘ndi va mehrob yopildi.", choices: [
+                        { label: "Qaytadan sozlash", next: 0 }
+                    ]},
+                    { text: "Mehrob ostidan sof energiya taratuvchi «Quyosh Kristalli» topildi!", finish: true }
+                ]
+            },
+            {
+                id: 9, title: "Abadiy Muzlik G‘ori Sirlari", diff: "Qiyin", xp: 190, gold: 140, itemReward: "Muz Ajdarho Tangi",
+                steps: [
+                    { text: "G‘or devorlari ko‘k muz bilan qoplangan. Ichkarida ikki yo‘l bor: biridan iliq shabada, ikkinchisidan musiqiy sado kelmoqda.", choices: [
+                        { label: "Musiqiy sado tomon yurish", next: 1 },
+                        { label: "Iliq shabada tomon yurish", next: 2 }
+                    ]},
+                    { text: "Muz zalining markazida billur taxt turibdi. Taxt suyanchig‘ida muhr bor.", choices: [
+                        { label: "Mash’ala nurini muhrga yaqinlashtirish", next: 3 },
+                        { label: "Muzni bolta bilan sindirish", next: 2 }
+                    ]},
+                    { text: "G‘or shiftidan qor ko‘chkisi tushib yo‘lni to‘sdi.", choices: [
+                        { label: "Boshidan boshlash", next: 0 }
+                    ]},
+                    { text: "Muz erib, ichidan qadimiy «Muz Ajdarho Tangi» chiqdi!", finish: true }
+                ]
+            },
+            {
+                id: 10, title: "Buyuk Magistrning So‘nggi Sinovi", diff: "Qiyin", xp: 250, gold: 200, itemReward: "MYSTERA Oltin Toji",
+                steps: [
+                    { text: "Taqdir darvozasi qarshisidasiz. Darvoza ustida yozilgan: «Faqat aql, sabr va halollik egasi ichkariga kiradi».", choices: [
+                        { label: "Barcha to‘plangan bilimlar bilan darvozaga qo‘l tekkizish", next: 1 },
+                        { label: "Darvozani buzib kirishga urinish", next: 2 }
+                    ]},
+                    { text: "Darvoza ochildi! Oltin zalda Buyuk Magistrning vasiyati va oxirgi savoli turibdi: «Eng katta xazina nima?»", choices: [
+                        { label: "«Bilim va haqiqat» deb javob berish", next: 3 },
+                        { label: "«Oltin va boylik» deb javob berish", next: 2 }
+                    ]},
+                    { text: "Darvoza sizni hali tayyor emas deb topdi va ortga qaytardi.", choices: [
+                        { label: "Yana sinab ko‘rish", next: 0 }
+                    ]},
+                    { text: "MUTLAQ G‘ALABA! Siz «MYSTERA Oltin Toji»ga sazovor bo‘ldingiz va sirlar ortidagi haqiqatni kashf etdingiz!", finish: true }
+                ]
+            }
+        ];
+
+        // ==================== 5. 5 TA YASHIRIN XONA ====================
+        const SECRET_ROOMS = [
+            {
+                id: 1, name: "Alkimyogar Laboratoriyasi", type: "code", code: "1453",
+                riddle: "Ushbu xona kodi to‘rt xonali tarixiy yil: Samarqandda Ulug‘bek rasadxonasi qurilishi yakunlangan asrning o‘rtasi va Konstantinopol fath etilgan yil (1453).",
+                lore: "Laboratoriya javonlarida oddiy metallarni oltinga aylantiruvchi falsafiy tosh formulasi va qadimiy eliksirlar saqlanmoqda.",
+                rewardXp: 120, rewardGold: 100, rewardItem: "Falsafiy Tosh Parchasi"
+            },
+            {
+                id: 2, name: "Oltin Qulf Zali", type: "word", code: "haqiqat",
+                riddle: "MYSTERA shiorining oxirgi so‘zini yozing: «Sirlar ortidagi ...»",
+                lore: "Oltin devorlar bilan qoplangan bu zalda ordenning barcha maxfiy yig‘ilishlari o‘tkazilgan.",
+                rewardXp: 100, rewardGold: 85, rewardItem: "Oltin Qulf Kaliti"
+            },
+            {
+                id: 3, name: "Vaqt Qo‘riqchisi Xonasi", type: "code", code: "365",
+                riddle: "Yer Quyosh atrofini bir marta to‘liq aylanib chiqishi uchun ketadigan oddiy yil kunlari sonini kiriting.",
+                lore: "Bu xonada minglab qum soatlari bir vaqtda oqib turadi. Har bir qum donasi bir inson taqdirini ifodalaydi.",
+                rewardXp: 130, rewardGold: 110, rewardItem: "Xronos Kompassi"
+            },
+            {
+                id: 4, name: "Oy Ko‘zgusi Xonasi", type: "item", reqItem: "Alkimyogar Kaliti",
+                riddle: "Bu xonani ochish uchun «Unutilgan Kutubxona Soya Qo‘riqchisi» sarguzashtidan «Alkimyogar Kaliti»ni qo‘lga kiritishingiz kerak!",
+                lore: "Kumush ko‘zguga qaragan inson o‘zining kelajakdagi eng yuksak salohiyatini ko‘ra oladi.",
+                rewardXp: 160, rewardGold: 130, rewardItem: "Kumush Ko‘zgu Tilsimi"
+            },
+            {
+                id: 5, name: "Buyuk Magistr Xazinaxonasi", type: "code", code: "7777",
+                riddle: "Omad va mukammallik ramzi bo‘lgan yetti raqamini to‘rt marta takrorlab kiriting.",
+                lore: "MYSTERA ordenining eng muqaddas xazinaxonasi. Bu yerda afsonaviy qo‘lyozmalar va cheksiz oltin zaxirasi saqlanadi.",
+                rewardXp: 220, rewardGold: 250, rewardItem: "Magistr Muhr Uzugi"
+            }
+        ];
+
+        // ==================== 6. AVATARLAR, DO'KON VA REYTING MA'LUMOTLARI ====================
+        const AVATARS = [
+            `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>`,
+            `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>`,
+            `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/></svg>`,
+            `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+            `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>`,
+            `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+            `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12l4 6-10 13L2 9z"/></svg>`,
+            `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>`
+        ];
+
+        const SHOP_ITEMS = [
+            { id: "s1", name: "Donishmand O‘rami", desc: "Darhol +100 tajriba balli (XP) beradi.", price: 60, effect: "xp" },
+            { id: "s2", name: "Sirli Sehrli Kalit", desc: "Xazinalar omboriga noyob kalit qo‘shadi.", price: 90, effect: "item", itemName: "Sehrli Master Kalit" },
+            { id: "s3", name: "Qadimiy Tilsim", desc: "Darhol +250 tajriba balli (XP) va sharaf keltiradi.", price: 140, effect: "xp250" }
+        ];
+
+        const NPC_PLAYERS = [
+            { name: "Amir Temuriy", title: "Buyuk Magistr", puzzles: 29, regions: 10, xp: 1850 },
+            { name: "Zulfiya Nur", title: "Qadimgi Donishmand", puzzles: 26, regions: 9, xp: 1420 },
+            { name: "Bobur Mirzo", title: "Qadimgi Donishmand", puzzles: 24, regions: 8, xp: 1180 },
+            { name: "Sarvar Koshif", title: "Tilsim Ustasi", puzzles: 19, regions: 7, xp: 890 },
+            { name: "Madina Sirli", title: "Tilsim Ustasi", puzzles: 16, regions: 6, xp: 670 },
+            { name: "Jasur Munajjim", title: "Sirlar Shogirdi", puzzles: 12, regions: 4, xp: 410 },
+            { name: "Nilufar Yulduz", title: "Sirlar Shogirdi", puzzles: 8, regions: 3, xp: 240 }
+        ];
+
+        // ==================== 7. FOYDALANUVCHI HOLATI (STATE) ====================
+        const DEFAULT_STATE = {
+            user: {
+                name: "Mehmon Izquvar",
+                alias: "@sir_izlovchi",
+                motto: "Har bir qulfning o‘z kaliti bor.",
+                email: "",
+                password: "",
+                isRegistered: false,
+                avatarIdx: 0
+            },
+            xp: 0,
+            gold: 100,
+            streak: 0,
+            solvedPuzzles: [],
+            revealedHints: [],
+            completedAdventures: [],
+            exploredRegions: [],
+            unlockedRooms: [],
+            inventory: ["Boshlang‘ich Kompass"],
+            activity: [
+                "MYSTERA sirli olamiga xush kelibsiz!",
+                "Dastlabki 100 oltin tanga hisobingizga o‘tkazildi."
+            ],
+            settings: {
+                sound: true,
+                particles: true,
+                fontSize: "normal"
+            },
+            puzzleCat: "Barchasi"
+        };
+
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem("mystera_uz_state_v1");
+                if (saved) {
+                    return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveState() {
+            localStorage.setItem("mystera_uz_state_v1", JSON.stringify(state));
+            updateAllUI();
+        }
+
+        function logActivity(text) {
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            state.activity.unshift(`[${timeStr}] ${text}`);
+            if (state.activity.length > 20) state.activity.pop();
+        }
+
+        function getRankTitle(xp) {
+            if (xp >= 1200) return "Buyuk Magistr";
+            if (xp >= 750) return "Qadimgi Donishmand";
+            if (xp >= 400) return "Tilsim Ustasi";
+            if (xp >= 150) return "Sirlar Shogirdi";
+            return "Yangi Izquvar";
+        }
+
+        function getUnlockedRegionsCount() {
+            return MAP_REGIONS.filter(r => state.xp >= r.reqXp).length;
+        }
+
+        function grantReward(xp, gold, reason) {
+            const oldUnlocked = getUnlockedRegionsCount();
+            state.xp += xp;
+            state.gold += gold;
+            logActivity(`${reason} (+${xp} XP, +${gold} oltin)`);
+            const newUnlocked = getUnlockedRegionsCount();
+            saveState();
+
+            if (newUnlocked > oldUnlocked) {
+                AudioEngine.play('unlock');
+                showToast(`Yangi sirli hudud ochildi! Xaritani tekshiring.`, "gold");
+            }
+        }
+
+        // ==================== 8. BILDIRISHNOMALAR VA NAVIGATSIYA ====================
+        function showToast(msg, type = "info") {
+            const box = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            const styles = {
+                gold: "border-amber-400/70 text-amber-200",
+                success: "border-emerald-400/70 text-emerald-200",
+                error: "border-rose-400/70 text-rose-200",
+                info: "border-purple-400/70 text-purple-200"
+            };
+            el.className = `pointer-events-auto mystic-panel rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border ${styles[type] || styles.info} transition-all duration-300 opacity-0 translate-y-2`;
+            el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100">✕</button>`;
+            box.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove("opacity-0", "translate-y-2"));
+            setTimeout(() => {
+                el.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => el.remove(), 300);
+            }, 3500);
+        }
+
+        function switchSection(secId) {
+            AudioEngine.play('click');
+            document.querySelectorAll(".page-section").forEach(s => s.classList.add("hidden"));
+            const target = document.getElementById(`sec-${secId}`);
+            if (target) target.classList.remove("hidden");
+
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                if (btn.getAttribute("data-nav") === secId) {
+                    btn.className = "nav-btn px-3 py-2 rounded-xl text-amber-300 bg-amber-500/15 border border-amber-500/30";
+                } else {
+                    btn.className = "nav-btn px-3 py-2 rounded-xl text-stone-300 hover:text-amber-300 hover:bg-white/5";
+                }
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleMobileDrawer() {
+            document.getElementById("mobile-drawer").classList.toggle("hidden");
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        // ==================== 9. SIRLI XARITA RENDERI ====================
+        function renderMap() {
+            const pathsGroup = document.getElementById("map-paths");
+            const nodesGroup = document.getElementById("map-nodes");
+            const grid = document.getElementById("map-regions-grid");
+
+            let pathHtml = "";
+            let nodesHtml = "";
+
+            MAP_REGIONS.forEach((reg, i) => {
+                const unlocked = state.xp >= reg.reqXp;
+                const explored = state.exploredRegions.includes(reg.id);
+
+                if (i < MAP_REGIONS.length - 1) {
+                    const next = MAP_REGIONS[i + 1];
+                    pathHtml += `<line x1="${reg.x}" y1="${reg.y}" x2="${next.x}" y2="${next.y}" stroke="${unlocked ? '#d4af37' : '#3f3b4d'}" stroke-width="2" stroke-dasharray="6 4"/>`;
+                }
+
+                nodesHtml += `
+                    <g class="cursor-pointer ${unlocked ? 'map-node-pulse' : ''}" onclick="openRegionModal(${reg.id})">
+                        <circle cx="${reg.x}" cy="${reg.y}" r="${unlocked ? 14 : 11}" fill="${explored ? '#10b981' : (unlocked ? '#d4af37' : '#272336')}" stroke="#07060b" stroke-width="3"/>
+                        <text x="${reg.x}" y="${reg.y - 20}" text-anchor="middle" fill="${unlocked ? '#fde68a' : '#78716c'}" font-size="12" font-weight="bold" font-family="Plus Jakarta Sans">${reg.id}. ${reg.name}</text>
+                    </g>
+                `;
+            });
+
+            pathsGroup.innerHTML = pathHtml;
+            nodesGroup.innerHTML = nodesHtml;
+
+            grid.innerHTML = MAP_REGIONS.map(reg => {
+                const unlocked = state.xp >= reg.reqXp;
+                const explored = state.exploredRegions.includes(reg.id);
+                return `
+                    <div onclick="openRegionModal(${reg.id})" class="mystic-card p-4 rounded-2xl cursor-pointer flex flex-col justify-between ${unlocked ? '' : 'opacity-65'}">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] mb-2">
+                                <span class="font-bold text-amber-400">Hudud #${reg.id}</span>
+                                <span class="px-2 py-0.5 rounded-full ${explored ? 'bg-emerald-500/20 text-emerald-300' : (unlocked ? 'bg-amber-500/20 text-amber-300' : 'bg-stone-800 text-stone-400')}">
+                                    ${explored ? 'Tadqiq etilgan' : (unlocked ? 'Ochiq' : `${reg.reqXp} XP kerak`)}
+                                </span>
+                            </div>
+                            <h4 class="font-mystic font-bold text-sm text-stone-100 mb-1">${reg.name}</h4>
+                        </div>
+                        <div class="text-[11px] text-purple-300 mt-3 pt-2 border-t border-amber-500/15">
+                            Mukofot: +${reg.rewardXp} XP, +${reg.rewardGold} oltin
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openRegionModal(id) {
+            const reg = MAP_REGIONS.find(r => r.id === id);
+            if (!reg) return;
+            const unlocked = state.xp >= reg.reqXp;
+            const explored = state.exploredRegions.includes(reg.id);
+
+            document.getElementById("reg-modal-title").textContent = reg.name;
+            document.getElementById("reg-modal-lore").textContent = reg.lore;
+            const badge = document.getElementById("reg-modal-badge");
+            const actionBox = document.getElementById("reg-modal-action");
+
+            if (!unlocked) {
+                badge.textContent = `Qulflangan (${reg.reqXp} XP talab etiladi)`;
+                actionBox.innerHTML = `<p class="text-xs text-rose-300">Ushbu hududga kirish uchun sizga yana <strong>${reg.reqXp - state.xp} XP</strong> kerak. Jumboqlarni yeching yoki sarguzashtlarga chiqing!</p>`;
+            } else if (explored) {
+                badge.textContent = "Tadqiq etilgan hudud";
+                actionBox.innerHTML = `<p class="text-xs text-emerald-300">Siz bu hududning barcha sirlarini allaqachon o‘rganib bo‘lgansiz.</p>`;
+            } else {
+                badge.textContent = "Tadqiq qilish uchun ochiq";
+                actionBox.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs text-amber-200">Hududni o‘rganish mukofoti: <strong>+${reg.rewardXp} XP</strong> va <strong>+${reg.rewardGold} oltin</strong></div>
+                        <button onclick="exploreRegion(${reg.id})" class="btn-gold px-4 py-2 rounded-xl text-xs">Hududni tadqiq qilish</button>
+                    </div>
+                `;
+            }
+            openModal("modal-region");
+        }
+
+        function exploreRegion(id) {
+            const reg = MAP_REGIONS.find(r => r.id === id);
+            if (!reg || state.exploredRegions.includes(id)) return;
+            state.exploredRegions.push(id);
+            AudioEngine.play('success');
+            grantReward(reg.rewardXp, reg.rewardGold, `«${reg.name}» hududi tadqiq etildi`);
+            closeModal("modal-region");
+            showToast(`«${reg.name}» muvaffaqiyatli o‘rganildi!`, "success");
+        }
+
+        // ==================== 10. JUMBOQLAR RENDERI VA TEKSHIRUVI ====================
+        function setPuzzleCategory(cat) {
+            state.puzzleCat = cat;
+            document.querySelectorAll(".puz-cat-btn").forEach(btn => {
+                if (btn.textContent === cat) {
+                    btn.className = "puz-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-black";
+                } else {
+                    btn.className = "puz-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10";
+                }
+            });
+            renderPuzzles();
+        }
+
+        function renderPuzzles() {
+            const grid = document.getElementById("puzzles-grid");
+            const diffFilter = document.getElementById("puzzle-diff-filter").value;
+            const query = document.getElementById("puzzle-search").value.toLowerCase().trim();
+
+            const filtered = PUZZLES.filter(p => {
+                const matchCat = state.puzzleCat === "Barchasi" || p.cat === state.puzzleCat;
+                const matchDiff = diffFilter === "Barchasi" || p.diff === diffFilter;
+                const matchQ = p.q.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
+                return matchCat && matchDiff && matchQ;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 mystic-panel rounded-2xl text-stone-400 text-sm">Qidiruv bo‘yicha jumboq topilmadi.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const solved = state.solvedPuzzles.includes(p.id);
+                const hintShown = state.revealedHints.includes(p.id);
+                const diffColor = p.diff === "Oson" ? "text-emerald-400" : (p.diff === "O‘rtacha" ? "text-amber-400" : "text-rose-400");
+
+                return `
+                    <div class="mystic-card p-5 rounded-2xl flex flex-col justify-between ${solved ? 'border-emerald-500/40' : ''}">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] mb-3">
+                                <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">${p.cat}</span>
+                                <span class="font-bold ${diffColor}">${p.diff} • +${p.xp} XP</span>
+                            </div>
+                            <div class="text-xs font-bold text-amber-400 mb-1">Jumboq #${p.id}</div>
+                            <p class="text-sm text-stone-100 leading-relaxed mb-4">${p.q}</p>
+                            ${hintShown ? `<div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 mb-3">Maslahat: ${p.hint}</div>` : ''}
+                        </div>
+
+                        ${solved ? `
+                            <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center justify-between">
+                                <span>✓ Topildi: ${p.a[0].toUpperCase()}</span>
+                                <span>+${p.gold} oltin</span>
+                            </div>
+                        ` : `
+                            <div class="space-y-2 pt-2 border-t border-amber-500/15">
+                                <div class="flex gap-2">
+                                    <input type="text" id="puz-in-${p.id}" onkeydown="if(event.key==='Enter') checkPuzzle(${p.id})" placeholder="Javobingizni yozing..." class="w-full px-3 py-2 rounded-xl bg-black/60 border border-amber-500/30 text-xs focus:outline-none focus:border-amber-400">
+                                    <button onclick="checkPuzzle(${p.id})" class="btn-gold px-3.5 py-2 rounded-xl text-xs">Tekshirish</button>
+                                </div>
+                                ${!hintShown ? `<button onclick="buyHint(${p.id})" class="text-[11px] text-purple-300 hover:text-amber-300">Maslahat olish (10 oltin)</button>` : ''}
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function buyHint(id) {
+            if (state.gold < 10) {
+                AudioEngine.play('error');
+                showToast("Maslahat olish uchun kamida 10 oltin tanga kerak!", "error");
+                return;
+            }
+            state.gold -= 10;
+            state.revealedHints.push(id);
+            AudioEngine.play('click');
+            saveState();
+            showToast("Maslahat ochildi (-10 oltin)", "info");
+        }
+
+        function checkPuzzle(id) {
+            const p = PUZZLES.find(item => item.id === id);
+            const input = document.getElementById(`puz-in-${id}`);
+            if (!p || !input) return;
+
+            const userAns = input.value.toLowerCase().trim().replace(/['‘’`]/g, "'");
+            if (!userAns) {
+                showToast("Iltimos, avval javob yozing!", "error");
+                return;
+            }
+
+            const normalizedAnswers = p.a.map(ans => ans.toLowerCase().replace(/['‘’`]/g, "'"));
+            if (normalizedAnswers.includes(userAns)) {
+                state.solvedPuzzles.push(id);
+                state.streak += 1;
+                const bonusGold = Math.min(state.streak * 2, 20);
+                AudioEngine.play('success');
+                grantReward(p.xp, p.gold + bonusGold, `Jumboq #${p.id} yechildi`);
+                showToast(`To‘g‘ri javob! +${p.xp} XP va +${p.gold + bonusGold} oltin!`, "success");
+            } else {
+                state.streak = 0;
+                AudioEngine.play('error');
+                saveState();
+                showToast("Javob noto‘g‘ri! Yana o‘ylab ko‘ring.", "error");
+            }
+        }
+
+        // ==================== 11. 10 TA SARGUZASHT MANTIQI ====================
+        let activeAdventure = null;
+
+        function renderAdventures() {
+            const grid = document.getElementById("adventures-grid");
+            grid.innerHTML = ADVENTURES.map(adv => {
+                const done = state.completedAdventures.includes(adv.id);
+                return `
+                    <div class="mystic-card p-6 rounded-3xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-3">
+                                <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 font-bold">Sarguzasht #${adv.id}</span>
+                                <span class="text-purple-300 font-semibold">${adv.diff} • +${adv.xp} XP</span>
+                            </div>
+                            <h3 class="font-mystic font-bold text-xl text-stone-100 mb-2">${adv.title}</h3>
+                            <p class="text-xs text-stone-400 leading-relaxed mb-4">${adv.steps[0].text.slice(0, 120)}...</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-amber-500/20">
+                            <span class="text-xs text-amber-300">Xazina: <strong>${adv.itemReward}</strong></span>
+                            <button onclick="startAdventure(${adv.id})" class="${done ? 'btn-purple' : 'btn-gold'} px-5 py-2.5 rounded-xl text-xs font-bold">
+                                ${done ? 'Qayta o‘ynash' : 'Safarga chiqish'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function startAdventure(id) {
+            activeAdventure = ADVENTURES.find(a => a.id === id);
+            if (!activeAdventure) return;
+            AudioEngine.play('click');
+            renderAdventureStep(0);
+            openModal("modal-adventure");
+        }
+
+        function renderAdventureStep(stepIdx) {
+            const step = activeAdventure.steps[stepIdx];
+            document.getElementById("adv-modal-step").textContent = `${stepIdx + 1}-bosqich`;
+            document.getElementById("adv-modal-title").textContent = activeAdventure.title;
+            document.getElementById("adv-modal-text").textContent = step.text;
+
+            const choicesBox = document.getElementById("adv-modal-choices");
+            if (step.finish) {
+                choicesBox.innerHTML = `
+                    <button onclick="completeAdventure(${activeAdventure.id})" class="btn-gold w-full py-3.5 rounded-xl text-sm">
+                        Mukofotni qabul qilish (+${activeAdventure.xp} XP, +${activeAdventure.gold} oltin)
+                    </button>
+                `;
+            } else {
+                choicesBox.innerHTML = step.choices.map(ch => `
+                    <button onclick="AudioEngine.play('click'); renderAdventureStep(${ch.next})" class="w-full text-left p-4 rounded-2xl bg-white/5 hover:bg-amber-500/20 border border-amber-500/30 text-xs sm:text-sm font-semibold transition-all flex items-center justify-between">
+                        <span>${ch.label}</span>
+                        <span class="text-amber-400">→</span>
+                    </button>
+                `).join("");
+            }
+        }
+
+        function completeAdventure(id) {
+            const adv = ADVENTURES.find(a => a.id === id);
+            if (!adv) return;
+            closeModal("modal-adventure");
+            AudioEngine.play('unlock');
+
+            if (!state.completedAdventures.includes(id)) {
+                state.completedAdventures.push(id);
+                if (!state.inventory.includes(adv.itemReward)) {
+                    state.inventory.push(adv.itemReward);
+                }
+                grantReward(adv.xp, adv.gold, `«${adv.title}» sarguzashti yakunlandi`);
+                showToast(`Sarguzasht yakunlandi! «${adv.itemReward}» xazinangizga qo‘shildi!`, "success");
+            } else {
+                grantReward(15, 10, `«${adv.title}» takroriy yakunlandi`);
+                showToast("Sarguzasht qayta yakunlandi (+15 XP)", "info");
+            }
+        }
+
+        // ==================== 12. 5 TA YASHIRIN XONA ====================
+        function renderSecretRooms() {
+            const grid = document.getElementById("secret-rooms-grid");
+            grid.innerHTML = SECRET_ROOMS.map(room => {
+                const unlocked = state.unlockedRooms.includes(room.id);
+                return `
+                    <div class="mystic-card p-6 rounded-3xl flex flex-col justify-between ${unlocked ? 'border-emerald-500/40' : ''}">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-3">
+                                <span class="font-bold text-purple-300">Yashirin Xona #${room.id}</span>
+                                <span class="px-3 py-1 rounded-full ${unlocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'} font-bold">
+                                    ${unlocked ? 'Ochilgan' : 'Qulflangan'}
+                                </span>
+                            </div>
+                            <h3 class="font-mystic font-bold text-xl text-amber-200 mb-2">${room.name}</h3>
+                            <p class="text-xs text-stone-300 leading-relaxed mb-4">${unlocked ? room.lore : room.riddle}</p>
+                        </div>
+                        <div class="pt-4 border-t border-amber-500/20 flex items-center justify-between">
+                            <span class="text-xs text-amber-400">Osori-atiqa: <strong>${room.rewardItem}</strong></span>
+                            ${unlocked
+                                ? `<span class="text-xs font-bold text-emerald-400">✓ Xazina olingan</span>`
+                                : `<button onclick="openRoomModal(${room.id})" class="btn-gold px-4 py-2 rounded-xl text-xs">Qulfni ochish</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openRoomModal(id) {
+            const room = SECRET_ROOMS.find(r => r.id === id);
+            if (!room) return;
+            document.getElementById("room-modal-title").textContent = room.name;
+            document.getElementById("room-modal-riddle").textContent = room.riddle;
+            const body = document.getElementById("room-modal-body");
+
+            if (room.type === "item") {
+                const hasItem = state.inventory.includes(room.reqItem);
+                body.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-black/50 border border-amber-500/30 text-xs">
+                        Talab etiladigan kalit: <strong class="text-amber-300">${room.reqItem}</strong> — 
+                        <span class="${hasItem ? 'text-emerald-400' : 'text-rose-400'} font-bold">${hasItem ? 'Sizda mavjud!' : 'Hali topilmagan'}</span>
+                    </div>
+                    ${hasItem ? `<button onclick="unlockSecretRoom(${room.id})" class="btn-gold w-full py-3 rounded-xl text-sm">Kalit bilan eshikni ochish</button>` : ''}
+                `;
+            } else {
+                body.innerHTML = `
+                    <input type="text" id="room-code-input" placeholder="Maxfiy kod yoki so‘zni kiriting..." class="w-full px-4 py-3 rounded-xl bg-black/60 border border-amber-500/40 text-center font-mystic text-lg focus:outline-none">
+                    <button onclick="verifyRoomCode(${room.id})" class="btn-gold w-full py-3 rounded-xl text-sm">Tilsimni tekshirish</button>
+                `;
+            }
+            openModal("modal-room");
+        }
+
+        function verifyRoomCode(id) {
+            const room = SECRET_ROOMS.find(r => r.id === id);
+            const val = document.getElementById("room-code-input").value.toLowerCase().trim();
+            if (val === room.code.toLowerCase()) {
+                unlockSecretRoom(id);
+            } else {
+                AudioEngine.play('error');
+                showToast("Qulf kodi noto‘g‘ri! Topishmoqni diqqat bilan o‘qing.", "error");
+            }
+        }
+
+        function unlockSecretRoom(id) {
+            const room = SECRET_ROOMS.find(r => r.id === id);
+            if (!room || state.unlockedRooms.includes(id)) return;
+            state.unlockedRooms.push(id);
+            if (!state.inventory.includes(room.rewardItem)) {
+                state.inventory.push(room.rewardItem);
+            }
+            closeModal("modal-room");
+            AudioEngine.play('unlock');
+            grantReward(room.rewardXp, room.rewardGold, `«${room.name}» yashirin xonasi ochildi`);
+            showToast(`Xona ochildi! «${room.rewardItem}» qo‘lga kiritildi!`, "success");
+        }
+
+        // ==================== 13. XAZINALAR, DO'KON VA REYTING ====================
+        function renderTreasures() {
+            document.getElementById("vault-gold").textContent = state.gold;
+
+            const invGrid = document.getElementById("inventory-grid");
+            invGrid.innerHTML = state.inventory.map(item => `
+                <div class="mystic-card p-4 rounded-2xl flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="gem" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-mystic font-bold text-sm text-amber-200">${item}</div>
+                        <div class="text-[11px] text-stone-400">Noyob artefakt</div>
+                    </div>
+                </div>
+            `).join("");
+
+            const shopGrid = document.getElementById("shop-grid");
+            shopGrid.innerHTML = SHOP_ITEMS.map(s => `
+                <div class="mystic-card p-5 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-mystic font-bold text-base text-purple-200 mb-1">${s.name}</h4>
+                        <p class="text-xs text-stone-400 mb-4">${s.desc}</p>
+                    </div>
+                    <button onclick="buyShopItem('${s.id}')" class="btn-gold w-full py-2.5 rounded-xl text-xs">
+                        Xarid qilish (${s.price} oltin)
+                    </button>
+                </div>
+            `).join("");
+
+            const achievements = [
+                { title: "Ilk Qadam", desc: "Kamida 1 ta jumboq yechish", ok: state.solvedPuzzles.length >= 1 },
+                { title: "Zakovat Egasi", desc: "10 ta jumboqni muvaffaqiyatli yechish", ok: state.solvedPuzzles.length >= 10 },
+                { title: "Sarguzashtchi", desc: "3 ta sirli sarguzashtni yakunlash", ok: state.completedAdventures.length >= 3 },
+                { title: "Sirlar Qo‘riqchisi", desc: "Kamida 2 ta yashirin xonani ochish", ok: state.unlockedRooms.length >= 2 }
+            ];
+
+            document.getElementById("achievements-grid").innerHTML = achievements.map(a => `
+                <div class="mystic-card p-4 rounded-2xl ${a.ok ? 'border-emerald-500/40' : 'opacity-50'}">
+                    <div class="text-xs font-bold ${a.ok ? 'text-emerald-400' : 'text-stone-500'} mb-1">${a.ok ? '★ Olingan nishon' : '☆ Qulflangan'}</div>
+                    <div class="font-mystic font-bold text-sm text-stone-100">${a.title}</div>
+                    <div class="text-[11px] text-stone-400 mt-1">${a.desc}</div>
+                </div>
+            `).join("");
+        }
+
+        function buyShopItem(id) {
+            const item = SHOP_ITEMS.find(s => s.id === id);
+            if (!item) return;
+            if (state.gold < item.price) {
+                AudioEngine.play('error');
+                showToast("Oltin tangalaringiz yetarli emas!", "error");
+                return;
+            }
+            state.gold -= item.price;
+            if (item.effect === "xp") grantReward(100, 0, `Do‘kondan «${item.name}» xarid qilindi`);
+            if (item.effect === "xp250") grantReward(250, 0, `Do‘kondan «${item.name}» xarid qilindi`);
+            if (item.effect === "item") {
+                if (!state.inventory.includes(item.itemName)) state.inventory.push(item.itemName);
+                logActivity(`Do‘kondan «${item.itemName}» sotib olindi`);
+                saveState();
+            }
+            AudioEngine.play('success');
+            showToast(`«${item.name}» muvaffaqiyatli xarid qilindi!`, "success");
+        }
+
+        function renderLeaderboard() {
+            const q = document.getElementById("leaderboard-search").value.toLowerCase().trim();
+            const currentUserEntry = {
+                name: `${state.user.name} (Siz)`,
+                title: getRankTitle(state.xp),
+                puzzles: state.solvedPuzzles.length,
+                regions: getUnlockedRegionsCount(),
+                xp: state.xp,
+                isMe: true
+            };
+
+            const all = [...NPC_PLAYERS, currentUserEntry]
+                .sort((a, b) => b.xp - a.xp)
+                .filter(p => p.name.toLowerCase().includes(q) || p.title.toLowerCase().includes(q));
+
+            document.getElementById("leaderboard-body").innerHTML = all.map((p, idx) => `
+                <tr class="${p.isMe ? 'bg-amber-500/15 font-bold text-amber-200' : 'hover:bg-white/5'}">
+                    <td class="py-3.5 px-5 font-mystic">${idx + 1}</td>
+                    <td class="py-3.5 px-5">${p.name}</td>
+                    <td class="py-3.5 px-5 text-purple-300">${p.title}</td>
+                    <td class="py-3.5 px-5">${p.puzzles} / 30</td>
+                    <td class="py-3.5 px-5">${p.regions} / 10</td>
+                    <td class="py-3.5 px-5 text-right font-mystic text-amber-400">${p.xp} XP</td>
+                </tr>
+            `).join("");
+        }
+
+        // ==================== 14. SHAXSIY KABINET VA AVTORIZATSIYA ====================
+        function renderProfileSection() {
+            document.getElementById("prof-avatar-box").innerHTML = AVATARS[state.user.avatarIdx] || AVATARS[0];
+            document.getElementById("prof-name").textContent = state.user.name;
+            document.getElementById("prof-alias").textContent = state.user.alias;
+            document.getElementById("prof-title").textContent = getRankTitle(state.xp);
+            document.getElementById("prof-motto").textContent = `«${state.user.motto}»`;
+
+            const lvl = Math.floor(state.xp / 200) + 1;
+            const nextXp = lvl * 200;
+            const pct = Math.min(100, Math.round(((state.xp % 200) / 200) * 100));
+            document.getElementById("prof-level").textContent = lvl;
+            document.getElementById("prof-xp-next").textContent = `${state.xp} / ${nextXp} XP`;
+            document.getElementById("prof-xp-bar").style.width = `${pct}%`;
+
+            document.getElementById("edit-name").value = state.user.name;
+            document.getElementById("edit-alias").value = state.user.alias;
+            document.getElementById("edit-motto").value = state.user.motto;
+
+            document.getElementById("avatar-picker").innerHTML = AVATARS.map((svg, i) => `
+                <button type="button" onclick="selectUserAvatar(${i})" class="p-2.5 rounded-xl border ${state.user.avatarIdx === i ? 'border-amber-400 bg-amber-500/20 text-amber-300' : 'border-white/10 bg-black/40 text-stone-400'} flex items-center justify-center">
+                    ${svg}
+                </button>
+            `).join("");
+        }
+
+        function toggleAuthTab(tab) {
+            ["edit", "register", "login"].forEach(t => {
+                document.getElementById(`form-${t === 'edit' ? 'edit-profile' : t}`).classList.toggle("hidden", t !== tab);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.className = t === tab
+                    ? "auth-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-black"
+                    : "auth-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5";
+            });
+        }
+
+        function selectUserAvatar(idx) {
+            state.user.avatarIdx = idx;
+            AudioEngine.play('click');
+            saveState();
+        }
+
+        function saveProfileEdit(e) {
+            e.preventDefault();
+            const name = document.getElementById("edit-name").value.trim();
+            const alias = document.getElementById("edit-alias").value.trim();
+            const motto = document.getElementById("edit-motto").value.trim();
+            if (name.length < 2) {
+                showToast("Ism kamida 2 ta harfdan iborat bo‘lishi kerak!", "error");
+                return;
+            }
+            state.user.name = name;
+            state.user.alias = alias.startsWith("@") ? alias : `@${alias}`;
+            state.user.motto = motto || "Sirlar ortidagi haqiqat.";
+            AudioEngine.play('success');
+            saveState();
+            showToast("Shaxsiy kabinet ma’lumotlari saqlandi!", "success");
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById("reg-name").value.trim();
+            const email = document.getElementById("reg-email").value.trim();
+            const pass = document.getElementById("reg-pass").value;
+
+            if (name.length < 2 || !email.includes("@") || pass.length < 6) {
+                AudioEngine.play('error');
+                showToast("Barcha maydonlarni to‘g‘ri to‘ldiring (parol kamida 6 belgi).", "error");
+                return;
+            }
+            state.user.name = name;
+            state.user.email = email;
+            state.user.password = pass;
+            state.user.isRegistered = true;
+            AudioEngine.play('unlock');
+            grantReward(50, 30, "Orden a’zoligiga ro‘yxatdan o‘tildi");
+            toggleAuthTab("edit");
+            showToast(`Xush kelibsiz, ${name}! Ro‘yxatdan o‘tish bonusi berildi!`, "success");
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById("login-email").value.trim();
+            const pass = document.getElementById("login-pass").value;
+            if (!email || !pass) {
+                showToast("Elektron pochta va parolni kiriting!", "error");
+                return;
+            }
+            if (state.user.email && state.user.email === email && state.user.password !== pass) {
+                AudioEngine.play('error');
+                showToast("Maxfiy parol noto‘g‘ri kiritildi!", "error");
+                return;
+            }
+            state.user.email = email;
+            state.user.isRegistered = true;
+            AudioEngine.play('success');
+            saveState();
+            toggleAuthTab("edit");
+            showToast("Tizimga muvaffaqiyatli kirdingiz!", "success");
+        }
+
+        // ==================== 15. SOZLAMALAR, QIDIRUV VA BOG'LANISH ====================
+        function toggleSoundSetting() {
+            state.settings.sound = !state.settings.sound;
+            saveState();
+            if (state.settings.sound) AudioEngine.play('click');
+            showToast(state.settings.sound ? "Tovush effektlari yoqildi" : "Tovush effektlari o‘chirildi");
+        }
+
+        function toggleParticlesSetting() {
+            state.settings.particles = !state.settings.particles;
+            document.getElementById("mystic-particles").style.display = state.settings.particles ? "block" : "none";
+            saveState();
+        }
+
+        function changeFontSize(val) {
+            state.settings.fontSize = val;
+            document.body.classList.remove("font-small", "font-large");
+            if (val === "small") document.body.classList.add("font-small");
+            if (val === "large") document.body.classList.add("font-large");
+            saveState();
+        }
+
+        function exportProgress() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+            const a = document.createElement("a");
+            a.href = dataStr;
+            a.download = "mystera_natijalar.json";
+            a.click();
+            showToast("Natijalaringiz fayl ko‘rinishida yuklab olindi!", "success");
+        }
+
+        function openResetConfirm() {
+            openModal("modal-confirm");
+        }
+
+        function confirmFullReset() {
+            localStorage.removeItem("mystera_uz_state_v1");
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            closeModal("modal-confirm");
+            saveState();
+            showToast("Barcha natijalar tozalandi va boshlang‘ich holatga qaytarildi.", "info");
+        }
+
+        function openGlobalSearch() {
+            openModal("modal-search");
+            setTimeout(() => document.getElementById("global-search-input").focus(), 100);
+        }
+
+        function runGlobalSearch(val) {
+            const box = document.getElementById("global-search-results");
+            const q = val.toLowerCase().trim();
+            if (q.length < 2) {
+                box.innerHTML = `<p class="text-stone-400 text-center py-6">Qidirish uchun kamida 2 ta harf kiriting...</p>`;
+                return;
+            }
+            const results = [];
+            MAP_REGIONS.forEach(r => {
+                if (r.name.toLowerCase().includes(q)) results.push({ type: "Sirli xarita", title: r.name, action: `closeModal('modal-search'); switchSection('map'); openRegionModal(${r.id})` });
+            });
+            PUZZLES.forEach(p => {
+                if (p.q.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)) results.push({ type: "Jumboq", title: `#${p.id}: ${p.q.slice(0, 55)}...`, action: `closeModal('modal-search'); switchSection('puzzles')` });
+            });
+            ADVENTURES.forEach(a => {
+                if (a.title.toLowerCase().includes(q)) results.push({ type: "Sarguzasht", title: a.title, action: `closeModal('modal-search'); switchSection('adventures'); startAdventure(${a.id})` });
+            });
+
+            if (results.length === 0) {
+                box.innerHTML = `<p class="text-stone-400 text-center py-6">Hech qanday mos natija topilmadi.</p>`;
+                return;
+            }
+            box.innerHTML = results.slice(0, 12).map(r => `
+                <div onclick="${r.action}" class="p-3 rounded-xl bg-white/5 hover:bg-amber-500/20 cursor-pointer flex items-center justify-between">
+                    <span class="text-stone-100 font-semibold">${r.title}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">${r.type}</span>
+                </div>
+            `).join("");
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            const name = document.getElementById("cnt-name").value.trim();
+            const email = document.getElementById("cnt-email").value.trim();
+            const msg = document.getElementById("cnt-msg").value.trim();
+
+            let valid = true;
+            document.getElementById("cnt-err-name").classList.toggle("hidden", name.length >= 2);
+            if (name.length < 2) valid = false;
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            document.getElementById("cnt-err-email").classList.toggle("hidden", emailOk);
+            if (!emailOk) valid = false;
+
+            document.getElementById("cnt-err-msg").classList.toggle("hidden", msg.length >= 10);
+            if (msg.length < 10) valid = false;
+
+            if (!valid) {
+                AudioEngine.play('error');
+                showToast("Iltimos, barcha majburiy maydonlarni to‘g‘ri to‘ldiring.", "error");
+                return;
+            }
+            e.target.reset();
+            AudioEngine.play('success');
+            grantReward(15, 10, "Sirlar Kengashiga maktub yuborildi");
+            showToast("Maktubingiz Sirlar Kengashiga yetkazildi! (+15 XP)", "success");
+        }
+
+        // ==================== 16. BARCHA UI ELEMENTLARINI YANGILASH ====================
+        function updateAllUI() {
+            const lvl = Math.floor(state.xp / 200) + 1;
+            const unlockedCount = getUnlockedRegionsCount();
+
+            document.getElementById("top-gold").textContent = state.gold;
+            document.getElementById("top-xp").textContent = state.xp;
+            document.getElementById("mob-gold").textContent = state.gold;
+            document.getElementById("mob-xp").textContent = state.xp;
+            document.getElementById("top-username").textContent = state.user.name;
+            document.getElementById("top-avatar").innerHTML = AVATARS[state.user.avatarIdx] || AVATARS[0];
+
+            document.getElementById("hero-level").textContent = lvl;
+            document.getElementById("home-rank-title").textContent = getRankTitle(state.xp);
+            document.getElementById("home-xp").textContent = state.xp;
+            document.getElementById("home-gold").textContent = state.gold;
+            document.getElementById("home-regions").textContent = unlockedCount;
+
+            document.getElementById("puzzles-solved-count").textContent = state.solvedPuzzles.length;
+            document.getElementById("puzzle-streak").textContent = state.streak;
+            document.getElementById("adv-completed-count").textContent = state.completedAdventures.length;
+
+            document.getElementById("activity-feed").innerHTML = state.activity.map(item => `
+                <div class="p-2.5 rounded-xl bg-black/40 border border-amber-500/15 text-stone-300">${item}</div>
+            `).join("");
+
+            // Sozlamalar tugmalari
+            const sndBtn = document.getElementById("set-sound-btn");
+            sndBtn.textContent = state.settings.sound ? "Yoqilgan" : "O‘chirilgan";
+            sndBtn.className = state.settings.sound
+                ? "px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold"
+                : "px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold";
+
+            const prtBtn = document.getElementById("set-particles-btn");
+            prtBtn.textContent = state.settings.particles ? "Yoqilgan" : "O‘chirilgan";
+            prtBtn.className = state.settings.particles
+                ? "px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold"
+                : "px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold";
+
+            document.getElementById("set-font-size").value = state.settings.fontSize;
+
+            renderMap();
+            renderPuzzles();
+            renderAdventures();
+            renderSecretRooms();
+            renderTreasures();
+            renderLeaderboard();
+            renderProfileSection();
+            lucide.createIcons();
+        }
+
+        // ==================== 17. ORQA FON OLTIN ZARRALAR ANIMATSIYASI ====================
+        function initParticles() {
+            const canvas = document.getElementById("mystic-particles");
+            const ctx = canvas.getContext("2d");
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+
+            window.addEventListener("resize", () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            const dots = Array.from({ length: 55 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 2 + 0.6,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -Math.random() * 0.4 - 0.1,
+                gold: Math.random() > 0.35
+            }));
+
+            function animate() {
+                if (state.settings.particles) {
+                    ctx.clearRect(0, 0, w, h);
+                    dots.forEach(d => {
+                        d.x += d.vx;
+                        d.y += d.vy;
+                        if (d.y < 0) d.y = h;
+                        if (d.x < 0) d.x = w;
+                        if (d.x > w) d.x = 0;
+
+                        ctx.beginPath();
+                        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                        ctx.fillStyle = d.gold ? "rgba(212, 175, 55, 0.45)" : "rgba(168, 85, 247, 0.4)";
+                        ctx.fill();
+                    });
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        window.onload = function () {
+            changeFontSize(state.settings.fontSize);
+            document.getElementById("mystic-particles").style.display = state.settings.particles ? "block" : "none";
+            updateAllUI();
+            initParticles();
+        };
+    </script>
+</body>
+</html>
